@@ -147,9 +147,42 @@ const formatUnixSeconds = (unixSeconds) => {
   }
 };
 
+const formatDateTime = (value) => {
+  if (value == null || value === '') return '-';
+  const date = new Date(String(value));
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleString();
+};
+
 const getDisplayText = (value) => {
   if (value == null) return '';
   return String(value).trim();
+};
+
+const toFiniteNumber = (value) => {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+};
+
+const maskEmailLikeText = (value) => {
+  const text = getDisplayText(value);
+  if (!text) return '';
+  return text.replace(
+    /([A-Z0-9._%+-]{2})[A-Z0-9._%+-]*(@[A-Z0-9.-]+\.[A-Z]{2,})/gi,
+    '$1***$2',
+  );
+};
+
+const getResetCreditsAvailableCount = (payload) => {
+  const detailCount = toFiniteNumber(
+    payload?.rate_limit_reset_credits_detail?.available_count,
+  );
+  if (detailCount != null) return detailCount;
+
+  const summaryCount = toFiniteNumber(
+    payload?.rate_limit_reset_credits?.available_count,
+  );
+  return summaryCount ?? 0;
 };
 
 const isMobileViewport = () =>
@@ -424,11 +457,144 @@ const RateLimitGroupSection = ({
   );
 };
 
+const ResetCreditsSection = ({ t, payload, weeklyWindow, rateLimit }) => {
+  const tt = typeof t === 'function' ? t : (v) => v;
+  const availableCount = getResetCreditsAvailableCount(payload);
+  const credits = Array.isArray(
+    payload?.rate_limit_reset_credits_detail?.credits,
+  )
+    ? payload.rate_limit_reset_credits_detail.credits
+    : [];
+  const detailError = payload?.rate_limit_reset_credits_detail_error;
+  const weeklyUsedPercent = clampPercent(weeklyWindow?.used_percent);
+  const weeklyLimitExhausted =
+    weeklyUsedPercent >= 100 ||
+    Boolean(rateLimit?.limit_reached && weeklyUsedPercent >= 95);
+  const autoResetEligible = weeklyLimitExhausted && availableCount > 0;
+
+  return (
+    <section className='rounded-xl border border-semi-color-border bg-semi-color-bg-0 p-3'>
+      <div className='flex flex-wrap items-start justify-between gap-3'>
+        <div className='min-w-0 space-y-1'>
+          <div className='flex flex-wrap items-center gap-2'>
+            <div className='text-sm font-semibold text-semi-color-text-0'>
+              {tt('限额重置机会')}
+            </div>
+            <Tag
+              color={availableCount > 0 ? 'green' : 'grey'}
+              type='light'
+              shape='circle'
+            >
+              {tt('可用：')}
+              {availableCount}
+            </Tag>
+          </div>
+          <Text type='tertiary' size='small'>
+            {tt('只读预览：当前页面不会自动消耗重置机会')}
+          </Text>
+        </div>
+        <Tag
+          color={autoResetEligible ? 'orange' : 'grey'}
+          type='light'
+          shape='circle'
+        >
+          {autoResetEligible ? tt('启用后可触发') : tt('当前不触发')}
+        </Tag>
+      </div>
+
+      <div className='mt-3 grid grid-cols-1 gap-3 md:grid-cols-3'>
+        <div className='rounded-lg bg-semi-color-fill-0 px-3 py-2'>
+          <div className='text-xs text-semi-color-text-2'>{tt('每周用量')}</div>
+          <div className='mt-1 text-sm font-semibold text-semi-color-text-0'>
+            {weeklyUsedPercent}%
+          </div>
+        </div>
+        <div className='rounded-lg bg-semi-color-fill-0 px-3 py-2'>
+          <div className='text-xs text-semi-color-text-2'>
+            {tt('每周上限耗尽')}
+          </div>
+          <div className='mt-1 text-sm font-semibold text-semi-color-text-0'>
+            {weeklyLimitExhausted ? tt('是') : tt('否')}
+          </div>
+        </div>
+        <div className='rounded-lg bg-semi-color-fill-0 px-3 py-2'>
+          <div className='text-xs text-semi-color-text-2'>
+            {tt('自动重置动作')}
+          </div>
+          <div className='mt-1 text-sm font-semibold text-semi-color-text-0'>
+            {tt('未启用')}
+          </div>
+        </div>
+      </div>
+
+      {detailError ? (
+        <div className='mt-3 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-orange-700'>
+          {tt('重置机会明细暂不可用：')}
+          {detailError.message ||
+            `${tt('上游状态码：')}${detailError.upstream_status ?? '-'}`}
+        </div>
+      ) : null}
+
+      {credits.length > 0 ? (
+        <div className='mt-3 space-y-2'>
+          {credits.map((credit, index) => (
+            <div
+              key={`${getDisplayText(credit?.status) || 'credit'}-${getDisplayText(credit?.granted_at)}-${index}`}
+              className='rounded-lg border border-semi-color-border p-3'
+            >
+              <div className='flex flex-wrap items-center justify-between gap-2'>
+                <div className='min-w-0 text-sm font-medium text-semi-color-text-0'>
+                  {getDisplayText(credit?.title) || tt('Codex 重置机会')}
+                </div>
+                <Tag
+                  color={credit?.status === 'available' ? 'green' : 'grey'}
+                  type='light'
+                  shape='circle'
+                >
+                  {getDisplayText(credit?.status) || tt('未知')}
+                </Tag>
+              </div>
+              {credit?.description ? (
+                <div className='mt-1 text-xs text-semi-color-text-2'>
+                  {maskEmailLikeText(credit.description)}
+                </div>
+              ) : null}
+              <div className='mt-2 grid grid-cols-1 gap-1 text-xs text-semi-color-text-2 md:grid-cols-2'>
+                <div>
+                  {tt('发放时间：')}
+                  {formatDateTime(credit?.granted_at)}
+                </div>
+                <div>
+                  {tt('过期时间：')}
+                  {formatDateTime(credit?.expires_at)}
+                </div>
+                <div>
+                  {tt('开始使用：')}
+                  {formatDateTime(credit?.redeem_started_at)}
+                </div>
+                <div>
+                  {tt('完成使用：')}
+                  {formatDateTime(credit?.redeemed_at)}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className='mt-3 text-xs text-semi-color-text-2'>
+          {tt('上游未返回重置机会明细')}
+        </div>
+      )}
+    </section>
+  );
+};
+
 const CodexUsageView = ({ t, record, payload, onCopy, onRefresh }) => {
   const tt = typeof t === 'function' ? t : (v) => v;
   const [showRawJson, setShowRawJson] = useState(false);
   const data = payload?.data ?? null;
   const rateLimit = data?.rate_limit ?? {};
+  const { weeklyWindow } = resolveRateLimitWindows(data);
   const additionalRateLimits = Array.isArray(data?.additional_rate_limits)
     ? data.additional_rate_limits.filter(
         (item) =>
@@ -563,6 +729,12 @@ const CodexUsageView = ({ t, record, payload, onCopy, onRefresh }) => {
           </div>
         </div>
       ) : null}
+      <ResetCreditsSection
+        t={tt}
+        payload={data}
+        weeklyWindow={weeklyWindow}
+        rateLimit={rateLimit}
+      />
 
       <Collapse
         activeKey={showRawJson ? ['raw-json'] : []}

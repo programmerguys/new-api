@@ -167,6 +167,12 @@ function formatIsoTimestamp(value: unknown): string {
   return formatDateTimeStr(d.toDate())
 }
 
+function formatDateTime(value: unknown): string {
+  if (value == null || value === '') return '-'
+  const date = dayjs(String(value))
+  return date.isValid() ? date.format('YYYY-MM-DD HH:mm:ss') : String(value)
+}
+
 function formatDurationSeconds(
   seconds: unknown,
   t: (key: string) => string
@@ -320,6 +326,35 @@ function resolveRateLimitWindows(data: RateLimitSource | null): {
   }
 
   return { fiveHourWindow, weeklyWindow }
+}
+
+function toFiniteNumber(value: unknown): number | null {
+  const n = Number(value)
+  return Number.isFinite(n) ? n : null
+}
+
+function maskEmailLikeText(value: unknown): string {
+  const text = String(value ?? '').trim()
+  if (!text) return ''
+
+  return text.replace(
+    /([A-Z0-9._%+-]{2})[A-Z0-9._%+-]*(@[A-Z0-9.-]+\.[A-Z]{2,})/gi,
+    '$1***$2'
+  )
+}
+
+function getResetCreditsAvailableCount(
+  payload?: CodexUsagePayload | null
+): number {
+  const detailCount = toFiniteNumber(
+    payload?.rate_limit_reset_credits_detail?.available_count
+  )
+  if (detailCount != null) return detailCount
+
+  const summaryCount = toFiniteNumber(
+    payload?.rate_limit_reset_credits?.available_count
+  )
+  return summaryCount ?? 0
 }
 
 const PLAN_TYPE_BADGE: Record<
