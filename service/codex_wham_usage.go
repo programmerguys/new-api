@@ -15,6 +15,27 @@ func FetchCodexWhamUsage(
 	accessToken string,
 	accountID string,
 ) (statusCode int, body []byte, err error) {
+	return fetchCodexWhamEndpoint(ctx, client, baseURL, "/backend-api/wham/usage", accessToken, accountID)
+}
+
+func FetchCodexWhamResetCredits(
+	ctx context.Context,
+	client *http.Client,
+	baseURL string,
+	accessToken string,
+	accountID string,
+) (statusCode int, body []byte, err error) {
+	return fetchCodexWhamEndpoint(ctx, client, baseURL, "/backend-api/wham/rate-limit-reset-credits", accessToken, accountID)
+}
+
+func fetchCodexWhamEndpoint(
+	ctx context.Context,
+	client *http.Client,
+	baseURL string,
+	path string,
+	accessToken string,
+	accountID string,
+) (statusCode int, body []byte, err error) {
 	if client == nil {
 		return 0, nil, fmt.Errorf("nil http client")
 	}
@@ -31,7 +52,7 @@ func FetchCodexWhamUsage(
 		return 0, nil, fmt.Errorf("empty accountID")
 	}
 
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, bu+"/backend-api/wham/usage", nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, bu+path, nil)
 	if err != nil {
 		return 0, nil, err
 	}

@@ -26,6 +26,7 @@ import {
   User,
   Mail,
   Hash,
+  RotateCcw,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import dayjs from '@/lib/dayjs'
@@ -60,6 +61,30 @@ type CodexAdditionalRateLimit = {
   plan_type?: string
 }
 
+type CodexResetCredit = {
+  reset_type?: string
+  status?: string
+  granted_at?: string
+  expires_at?: string
+  redeem_started_at?: string | null
+  redeemed_at?: string | null
+  title?: string
+  description?: string
+}
+
+type CodexResetCreditsSummary = {
+  available_count?: number
+}
+
+type CodexResetCreditsDetail = CodexResetCreditsSummary & {
+  credits?: CodexResetCredit[]
+}
+
+type CodexResetCreditsDetailError = {
+  upstream_status?: number
+  message?: string
+}
+
 type CodexUsagePayload = {
   plan_type?: string
   user_id?: string
@@ -67,6 +92,9 @@ type CodexUsagePayload = {
   account_id?: string
   rate_limit?: CodexRateLimit
   additional_rate_limits?: CodexAdditionalRateLimit[]
+  rate_limit_reset_credits?: CodexResetCreditsSummary
+  rate_limit_reset_credits_detail?: CodexResetCreditsDetail
+  rate_limit_reset_credits_detail_error?: CodexResetCreditsDetailError
 }
 
 export type CodexUsageDialogData = {
@@ -99,6 +127,12 @@ function formatUnixSeconds(unixSeconds: unknown): string {
   } catch {
     return String(unixSeconds)
   }
+}
+
+function formatDateTime(value: unknown): string {
+  if (value == null || value === '') return '-'
+  const date = dayjs(String(value))
+  return date.isValid() ? date.format('YYYY-MM-DD HH:mm:ss') : String(value)
 }
 
 function formatDurationSeconds(
@@ -177,6 +211,35 @@ function resolveRateLimitWindows(data: RateLimitSource | null): {
   }
 
   return { fiveHourWindow, weeklyWindow }
+}
+
+function toFiniteNumber(value: unknown): number | null {
+  const n = Number(value)
+  return Number.isFinite(n) ? n : null
+}
+
+function maskEmailLikeText(value: unknown): string {
+  const text = String(value ?? '').trim()
+  if (!text) return ''
+
+  return text.replace(
+    /([A-Z0-9._%+-]{2})[A-Z0-9._%+-]*(@[A-Z0-9.-]+\.[A-Z]{2,})/gi,
+    '$1***$2'
+  )
+}
+
+function getResetCreditsAvailableCount(
+  payload?: CodexUsagePayload | null
+): number {
+  const detailCount = toFiniteNumber(
+    payload?.rate_limit_reset_credits_detail?.available_count
+  )
+  if (detailCount != null) return detailCount
+
+  const summaryCount = toFiniteNumber(
+    payload?.rate_limit_reset_credits?.available_count
+  )
+  return summaryCount ?? 0
 }
 
 const PLAN_TYPE_BADGE: Record<
@@ -293,6 +356,151 @@ function RateLimitGroupSection(props: RateLimitGroupSectionProps) {
   )
 }
 
+type ResetCreditsSectionProps = {
+  payload: CodexUsagePayload | null
+  weeklyWindow: CodexRateLimitWindow | null
+  rateLimit?: CodexRateLimit
+}
+
+function ResetCreditsSection({
+  payload,
+  weeklyWindow,
+  rateLimit,
+}: ResetCreditsSectionProps) {
+  const { t } = useTranslation()
+  const availableCount = getResetCreditsAvailableCount(payload)
+  const credits = Array.isArray(
+    payload?.rate_limit_reset_credits_detail?.credits
+  )
+    ? (payload?.rate_limit_reset_credits_detail?.credits ?? [])
+    : []
+  const detailError = payload?.rate_limit_reset_credits_detail_error
+  const weeklyUsedPercent = clampPercent(weeklyWindow?.used_percent)
+  const weeklyLimitExhausted =
+    weeklyUsedPercent >= 100 ||
+    Boolean(rateLimit?.limit_reached && weeklyUsedPercent >= 95)
+  const autoResetEligible = weeklyLimitExhausted && availableCount > 0
+
+  const autoResetBadge = autoResetEligible ? (
+    <StatusBadge
+      label={t('Eligible when enabled')}
+      variant='warning'
+      copyable={false}
+    />
+  ) : (
+    <StatusBadge
+      label={t('Not eligible now')}
+      variant='neutral'
+      copyable={false}
+    />
+  )
+
+  return (
+    <section className='rounded-lg border p-4'>
+      <div className='flex flex-wrap items-start justify-between gap-3'>
+        <div className='min-w-0 space-y-1'>
+          <div className='flex flex-wrap items-center gap-2'>
+            <RotateCcw className='text-muted-foreground h-4 w-4' />
+            <div className='text-sm font-semibold'>
+              {t('Rate Limit Reset Credits')}
+            </div>
+            <StatusBadge
+              label={`${t('Available:')} ${availableCount}`}
+              variant={availableCount > 0 ? 'success' : 'neutral'}
+              copyable={false}
+            />
+          </div>
+          <p className='text-muted-foreground text-xs'>
+            {t(
+              'Read-only preview. This page will not consume a reset credit automatically.'
+            )}
+          </p>
+        </div>
+        {autoResetBadge}
+      </div>
+
+      <div className='mt-3 grid grid-cols-1 gap-3 md:grid-cols-3'>
+        <div className='bg-muted/30 rounded-md px-3 py-2'>
+          <div className='text-muted-foreground text-xs'>
+            {t('Weekly usage')}
+          </div>
+          <div className='mt-1 text-sm font-semibold'>{weeklyUsedPercent}%</div>
+        </div>
+        <div className='bg-muted/30 rounded-md px-3 py-2'>
+          <div className='text-muted-foreground text-xs'>
+            {t('Weekly cap reached')}
+          </div>
+          <div className='mt-1 text-sm font-semibold'>
+            {weeklyLimitExhausted ? t('Yes') : t('No')}
+          </div>
+        </div>
+        <div className='bg-muted/30 rounded-md px-3 py-2'>
+          <div className='text-muted-foreground text-xs'>
+            {t('Auto reset action')}
+          </div>
+          <div className='mt-1 text-sm font-semibold'>{t('Disabled')}</div>
+        </div>
+      </div>
+
+      {detailError && (
+        <div className='mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-400'>
+          {t('Reset credit details unavailable:')}{' '}
+          {detailError.message ||
+            `${t('Status:')} ${detailError.upstream_status}`}
+        </div>
+      )}
+
+      {credits.length > 0 ? (
+        <div className='mt-3 space-y-2'>
+          {credits.map((credit, index) => (
+            <div
+              key={`${credit.status ?? 'credit'}-${credit.granted_at ?? ''}-${index}`}
+              className='rounded-md border p-3'
+            >
+              <div className='flex flex-wrap items-center justify-between gap-2'>
+                <div className='min-w-0 text-sm font-medium'>
+                  {credit.title || t('Codex reset credit')}
+                </div>
+                <StatusBadge
+                  label={credit.status || t('Unknown')}
+                  variant={
+                    credit.status === 'available' ? 'success' : 'neutral'
+                  }
+                  copyable={false}
+                />
+              </div>
+              {credit.description && (
+                <div className='text-muted-foreground mt-1 text-xs'>
+                  {maskEmailLikeText(credit.description)}
+                </div>
+              )}
+              <div className='text-muted-foreground mt-2 grid grid-cols-1 gap-1 text-xs md:grid-cols-2'>
+                <div>
+                  {t('Granted at:')} {formatDateTime(credit.granted_at)}
+                </div>
+                <div>
+                  {t('Expires at:')} {formatDateTime(credit.expires_at)}
+                </div>
+                <div>
+                  {t('Redeem started at:')}{' '}
+                  {formatDateTime(credit.redeem_started_at)}
+                </div>
+                <div>
+                  {t('Redeemed at:')} {formatDateTime(credit.redeemed_at)}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className='text-muted-foreground mt-3 text-xs'>
+          {t('No reset credit details returned.')}
+        </div>
+      )}
+    </section>
+  )
+}
+
 function CopyableField(props: {
   icon: React.ReactNode
   label: string
@@ -362,6 +570,7 @@ export function CodexUsageDialog({
   const additionalRateLimits = (payload?.additional_rate_limits ?? []).filter(
     (item) => item && Object.keys(item).length > 0
   )
+  const { weeklyWindow } = resolveRateLimitWindows(payload)
 
   const statusBadge = (() => {
     if (!rateLimit || Object.keys(rateLimit).length === 0) {
@@ -549,6 +758,12 @@ export function CodexUsageDialog({
             </div>
           )}
         </div>
+
+        <ResetCreditsSection
+          payload={payload}
+          weeklyWindow={weeklyWindow}
+          rateLimit={rateLimit}
+        />
 
         {/* Raw JSON collapsible */}
         <div className='rounded-lg border'>

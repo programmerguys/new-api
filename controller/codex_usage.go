@@ -113,6 +113,19 @@ func GetCodexChannelUsage(c *gin.Context) {
 	}
 
 	ok := statusCode >= 200 && statusCode < 300
+	if ok {
+		resetCtx, resetCancel := context.WithTimeout(c.Request.Context(), 15*time.Second)
+		defer resetCancel()
+		resetStatusCode, resetBody, resetErr := service.FetchCodexWhamResetCredits(
+			resetCtx,
+			client,
+			ch.GetBaseURL(),
+			oauthKey.AccessToken,
+			accountID,
+		)
+		payload = attachCodexResetCredits(payload, resetStatusCode, resetBody, resetErr)
+	}
+
 	resp := gin.H{
 		"success":         ok,
 		"message":         "",
@@ -123,4 +136,39 @@ func GetCodexChannelUsage(c *gin.Context) {
 		resp["message"] = fmt.Sprintf("upstream status: %d", statusCode)
 	}
 	c.JSON(http.StatusOK, resp)
+}
+
+func attachCodexResetCredits(payload any, statusCode int, body []byte, fetchErr error) any {
+	payloadMap, ok := payload.(map[string]any)
+	if !ok {
+		return payload
+	}
+
+	if fetchErr != nil {
+		payloadMap["rate_limit_reset_credits_detail_error"] = map[string]any{
+			"upstream_status": statusCode,
+			"message":         fetchErr.Error(),
+		}
+		return payloadMap
+	}
+
+	if statusCode < 200 || statusCode >= 300 {
+		payloadMap["rate_limit_reset_credits_detail_error"] = map[string]any{
+			"upstream_status": statusCode,
+			"message":         fmt.Sprintf("upstream status: %d", statusCode),
+		}
+		return payloadMap
+	}
+
+	var resetPayload any
+	if common.Unmarshal(body, &resetPayload) != nil {
+		payloadMap["rate_limit_reset_credits_detail_error"] = map[string]any{
+			"upstream_status": statusCode,
+			"message":         "failed to parse reset credits response",
+		}
+		return payloadMap
+	}
+
+	payloadMap["rate_limit_reset_credits_detail"] = resetPayload
+	return payloadMap
 }
