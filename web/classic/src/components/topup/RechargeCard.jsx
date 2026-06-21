@@ -140,7 +140,7 @@ const RechargeCard = ({
             <div className='relative z-10 h-full flex flex-col justify-between p-4'>
               <div className='flex justify-between items-center'>
                 <Text strong style={{ color: 'white', fontSize: '16px' }}>
-                  {t('账户统计')}
+                  {t('Codex 账户')}
                 </Text>
               </div>
 
@@ -166,7 +166,7 @@ const RechargeCard = ({
                         fontSize: '12px',
                       }}
                     >
-                      {t('当前余额')}
+                      {t('可用额度')}
                     </Text>
                   </div>
                 </div>
@@ -248,7 +248,7 @@ const RechargeCard = ({
                   <Col xs={24} sm={24} md={24} lg={10} xl={10}>
                     <Form.InputNumber
                       field='topUpCount'
-                      label={t('充值数量')}
+                      label={t('备用额度数量')}
                       disabled={
                         !enableOnlineTopUp &&
                         !enableStripeTopUp &&
@@ -256,7 +256,8 @@ const RechargeCard = ({
                         !enableWaffoPancakeTopUp
                       }
                       placeholder={
-                        t('充值数量，最低 ') + renderQuotaWithAmount(minTopUp)
+                        t('备用额度数量，最低 ') +
+                        renderQuotaWithAmount(minTopUp)
                       }
                       value={topUpCount}
                       min={minTopUp}
@@ -415,7 +416,7 @@ const RechargeCard = ({
                 <Form.Slot
                   label={
                     <div className='flex items-center gap-2'>
-                      <span>{t('选择充值额度')}</span>
+                      <span>{t('选择备用额度')}</span>
                       {(() => {
                         const { symbol, rate, type } = getCurrencyConfig();
                         if (type === 'USD') return null;
@@ -583,7 +584,7 @@ const RechargeCard = ({
           className='!rounded-xl w-full'
           title={
             <Text type='tertiary' strong>
-              {t('兑换码充值')}
+              {t('兑换码补充额度')}
             </Text>
           }
         >
@@ -594,7 +595,7 @@ const RechargeCard = ({
             <Form.Input
               field='redemptionCode'
               noLabel={true}
-              placeholder={t('请输入兑换码')}
+              placeholder={t('请输入 Codex 兑换码')}
               value={redemptionCode}
               onChange={(value) => setRedemptionCode(value)}
               prefix={<IconGift />}
@@ -606,7 +607,7 @@ const RechargeCard = ({
                     onClick={topUp}
                     loading={isSubmitting}
                   >
-                    {t('兑换额度')}
+                    {t('兑换 Codex 额度')}
                   </Button>
                 </div>
               }
@@ -622,7 +623,7 @@ const RechargeCard = ({
                       className='cursor-pointer'
                       onClick={openTopUpLink}
                     >
-                      {t('购买兑换码')}
+                    {t('购买 Codex 兑换码')}
                     </Text>
                   </Text>
                 )
@@ -651,9 +652,11 @@ const RechargeCard = ({
           </Avatar>
           <div>
             <Typography.Text className='text-lg font-medium'>
-              {t('账户充值')}
+              {t('Codex 订阅与余额')}
             </Typography.Text>
-            <div className='text-xs'>{t('多种充值方式，安全便捷')}</div>
+            <div className='text-xs'>
+              {t('面向 ZCode、Codex CLI 和 Responses API 的订阅套餐与备用额度')}
+            </div>
           </div>
         </div>
         <Button
@@ -671,7 +674,7 @@ const RechargeCard = ({
             tab={
               <div className='flex items-center gap-2'>
                 <Sparkles size={16} />
-                {t('订阅套餐')}
+                {t('Codex 订阅')}
               </div>
             }
             itemKey='subscription'
@@ -698,7 +701,7 @@ const RechargeCard = ({
             tab={
               <div className='flex items-center gap-2'>
                 <Wallet size={16} />
-                {t('额度充值')}
+                {t('备用额度')}
               </div>
             }
             itemKey='topup'

@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useRef, useEffect, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CODEX_STATS } from '../../codex-positioning'
 
 interface CounterProps {
   end: number
@@ -90,6 +91,7 @@ interface StatsProps {
 interface StatItem {
   end: number
   suffix: string
+  prefix?: string
   label: string
   decimals?: number
 }
@@ -97,12 +99,10 @@ interface StatItem {
 export function Stats(_props: StatsProps) {
   const { t } = useTranslation()
 
-  const stats: StatItem[] = [
-    { end: 50, suffix: '+', label: t('upstream services integrated') },
-    { end: 100, suffix: '+', label: t('model billing support') },
-    { end: 50, suffix: '+', label: t('compatible API routes') },
-    { end: 10, suffix: '+', label: t('scheduling controls') },
-  ]
+  const stats: StatItem[] = CODEX_STATS.map((stat) => ({
+    ...stat,
+    label: t(stat.label),
+  }))
 
   return (
     <div className='border-border/40 bg-muted/10 relative z-10 border-y'>
@@ -114,7 +114,12 @@ export function Stats(_props: StatsProps) {
               className='flex flex-col items-center text-center'
             >
               <span className='text-2xl font-bold tracking-tight md:text-3xl'>
-                <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
+                <Counter
+                  end={s.end}
+                  prefix={s.prefix}
+                  suffix={s.suffix}
+                  decimals={s.decimals}
+                />
               </span>
               <span className='text-muted-foreground mt-1.5 text-xs'>
                 {s.label}

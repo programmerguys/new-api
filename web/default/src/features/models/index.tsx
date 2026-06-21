@@ -21,6 +21,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { SectionPageLayout } from '@/components/layout'
@@ -44,7 +45,7 @@ const route = getRouteApi('/_authenticated/models/$section')
 
 const SECTION_META: Record<ModelsSectionId, { titleKey: string }> = {
   metadata: {
-    titleKey: 'Metadata',
+    titleKey: CODEX_RELAY_COPY.admin.modelSectionTitle,
   },
   deployments: {
     titleKey: 'Deployments',

@@ -16,47 +16,36 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Settings, Zap, BarChart3 } from 'lucide-react'
+import { CreditCard, Settings, Terminal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { AnimateInView } from '@/components/animate-in-view'
+import { CODEX_HOW_IT_WORKS } from '../../codex-positioning'
 
 export function HowItWorks() {
   const { t } = useTranslation()
 
-  const steps = [
-    {
-      num: '1',
-      title: t('Configure'),
-      desc: t(
-        'Add your API keys, set up channels and configure access permissions'
-      ),
-      icon: <Settings className='size-6' strokeWidth={1.5} />,
-    },
-    {
-      num: '2',
-      title: t('Connect'),
-      desc: t(
-        'Connect through OpenAI, Claude, Gemini, and other compatible API routes'
-      ),
-      icon: <Zap className='size-6' strokeWidth={1.5} />,
-    },
-    {
-      num: '3',
-      title: t('Monitor'),
-      desc: t('Track usage, costs and performance with real-time analytics'),
-      icon: <BarChart3 className='size-6' strokeWidth={1.5} />,
-    },
-  ]
+  const iconMap = {
+    CreditCard: <CreditCard className='size-6' strokeWidth={1.5} />,
+    Settings: <Settings className='size-6' strokeWidth={1.5} />,
+    Terminal: <Terminal className='size-6' strokeWidth={1.5} />,
+  } as const
+
+  const steps = CODEX_HOW_IT_WORKS.map((step) => ({
+    ...step,
+    title: t(step.title),
+    desc: t(step.desc),
+    icon: iconMap[step.iconName],
+  }))
 
   return (
     <section className='border-border/40 relative z-10 border-t px-6 py-24 md:py-32'>
       <div className='mx-auto max-w-6xl'>
         <AnimateInView className='mb-16 text-center md:mb-20'>
           <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
-            {t('How It Works')}
+            {t('Get Started')}
           </p>
           <h2 className='text-2xl font-bold tracking-tight md:text-3xl'>
-            {t('Three steps to get started')}
+            {t('Three steps to route Codex')}
           </h2>
         </AnimateInView>
 

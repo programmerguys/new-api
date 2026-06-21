@@ -2,9 +2,9 @@
 
 ![new-api](/web/default/public/logo.png)
 
-# New API
+# CyberPoet Codex / New API
 
-🍥 **Passerelle de modèles étendus de nouvelle génération et système de gestion d'actifs d'IA**
+🍥 **Relais d'abonnement Codex stable et économique pour les outils de développement**
 
 <p align="center">
   <a href="./README.zh_CN.md">简体中文</a> |
@@ -469,7 +469,7 @@ Si les politiques de votre organisation ne permettent pas l'utilisation de logic
 
 <div align="center">
 
-### 💖 Merci d'utiliser New API
+### 💖 Merci d'utiliser CyberPoet Codex / New API
 
 Si ce projet vous est utile, bienvenue à nous donner une ⭐️ Étoile！
 

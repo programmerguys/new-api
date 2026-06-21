@@ -113,8 +113,8 @@ const AnnouncementsPanel = ({
               darkModeImage={
                 <IllustrationConstructionDark style={ILLUSTRATION_SIZE} />
               }
-              title={t('暂无系统公告')}
-              description={t('请联系管理员在系统设置中配置公告信息')}
+              title={t('暂无 Codex 服务公告')}
+              description={t('请联系管理员配置 Codex relay 服务公告')}
             />
           </div>
         )}

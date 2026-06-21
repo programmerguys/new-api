@@ -228,7 +228,7 @@ const PricingCardView = ({
           darkModeImage={
             <IllustrationNoResultDark style={{ width: 150, height: 150 }} />
           }
-          description={t('搜索无结果')}
+          description={t('暂无匹配的 Codex 模型')}
         />
       </div>
     );

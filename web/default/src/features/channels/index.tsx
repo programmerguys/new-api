@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { Settings2 } from 'lucide-react'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { SectionPageLayout } from '@/components/layout'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -89,7 +90,9 @@ export function Channels() {
       <SectionPageLayout fixedContent>
         <SectionPageLayout.Title>
           <span className='flex min-w-0 items-center gap-2'>
-            <span className='truncate'>{t('Channels')}</span>
+            <span className='truncate'>
+              {t(CODEX_RELAY_COPY.navigation.channels)}
+            </span>
             {retryBadge}
           </span>
         </SectionPageLayout.Title>

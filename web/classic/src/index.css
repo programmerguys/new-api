@@ -743,6 +743,103 @@ html.dark .sbg-variant-green {
   -webkit-text-fill-color: transparent;
 }
 
+.classic-codex-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(var(--semi-green-5), 0.24);
+  border-radius: 9999px;
+  background: rgba(var(--semi-green-0), 0.16);
+  color: var(--semi-color-success);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 14px;
+  text-transform: uppercase;
+}
+
+.classic-codex-card {
+  border: 1px solid var(--semi-color-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--semi-color-bg-1) 92%, transparent);
+  padding: 22px;
+  text-align: left;
+}
+
+.classic-codex-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.classic-codex-badge,
+.classic-codex-client-badge {
+  border: 1px solid var(--semi-color-border);
+  border-radius: 9999px;
+  background: var(--semi-color-fill-0);
+  color: var(--semi-color-text-1);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 11px;
+  white-space: nowrap;
+}
+
+.classic-codex-badge:first-child {
+  border-color: rgba(var(--semi-orange-5), 0.38);
+  background: rgba(var(--semi-orange-0), 0.2);
+  color: var(--semi-color-warning);
+}
+
+.classic-codex-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.classic-codex-feature {
+  border: 1px solid var(--semi-color-border);
+  border-radius: 8px;
+  background: var(--semi-color-bg-0);
+  min-height: 118px;
+  padding: 14px;
+}
+
+.classic-codex-feature-title {
+  color: var(--semi-color-text-0);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.classic-codex-feature-desc {
+  color: var(--semi-color-text-2);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.classic-codex-client-row {
+  border-top: 1px solid var(--semi-color-border);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.classic-codex-client-badge {
+  background: transparent;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .classic-codex-card {
+    padding: 16px;
+  }
+
+  .classic-codex-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==================== ScrollList 定制样式 ==================== */
 .semi-scrolllist,
 .semi-scrolllist * {
@@ -940,6 +1037,107 @@ html.dark .with-pastel-balls::before {
   flex-direction: column;
 }
 
+.codex-public-plans {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--semi-color-border);
+  background: var(--semi-color-bg-0);
+  padding: 16px 16px 14px;
+}
+
+.codex-public-plans-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.codex-public-plans-header h1 {
+  color: var(--semi-color-text-0);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 10px 0 6px;
+}
+
+.codex-public-plans-header p {
+  color: var(--semi-color-text-2);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 720px;
+}
+
+.codex-public-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.codex-public-plan-card {
+  border: 1px solid var(--semi-color-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--semi-color-bg-1) 94%, transparent);
+  min-width: 0;
+  padding: 14px;
+}
+
+.codex-public-plan-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.codex-public-plan-topline strong {
+  color: var(--semi-color-text-0);
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.codex-public-plan-price {
+  color: var(--semi-color-text-0);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 12px;
+}
+
+.codex-public-plan-price span {
+  color: var(--semi-color-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.codex-public-plan-card p {
+  color: var(--semi-color-text-2);
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 9px 0 12px;
+  min-height: 38px;
+}
+
+.codex-public-plan-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--semi-color-border);
+  color: var(--semi-color-text-2);
+  font-size: 12px;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.codex-public-plan-meta strong {
+  color: var(--semi-color-text-0);
+  font-size: 12px;
+  text-align: right;
+}
+
 .pricing-pagination-divider {
   border-color: var(--semi-color-border);
 }
@@ -969,6 +1167,29 @@ html.dark .with-pastel-balls::before {
   flex: 1;
   overflow: auto;
   min-height: 0;
+}
+
+@media (max-width: 767px) {
+  .codex-public-plans {
+    padding: 12px;
+  }
+
+  .codex-public-plans-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .codex-public-plans-header h1 {
+    font-size: 20px;
+  }
+
+  .codex-public-plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .codex-public-plan-card p {
+    min-height: 0;
+  }
 }
 
 /* ==================== semi-ui 组件自定义样式 ==================== */

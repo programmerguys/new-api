@@ -66,15 +66,18 @@ const CONTENT_TEXTS = {
     displayName: (t) => t('未知供应商'),
     description: (t) =>
       t(
-        '包含来自未知或未标明供应商的AI模型，这些模型可能来自小型供应商或开源项目。',
+        '包含未标明来源的 Codex 兼容模型，请以实际可用性、倍率和端点信息为准。',
       ),
   },
   all: {
     description: (t) =>
-      t('查看所有可用的AI模型供应商，包括众多知名供应商的模型。'),
+      t(
+        '查看 CyberPoet Codex 当前可用的 Codex / Responses 模型、倍率和端点，适合 ZCode、Codex CLI 与 Responses API 客户端接入前核对。',
+      ),
   },
   fallback: {
-    description: (t) => t('该供应商提供多种AI模型，适用于不同的应用场景。'),
+    description: (t) =>
+      t('该来源提供 Codex 兼容模型，请结合端点、倍率和可用分组选择。'),
   },
 };
 
@@ -375,7 +378,7 @@ const PricingVendorIntro = memo(
 
     if (filterVendor === 'all') {
       const headerCard = renderHeaderCard({
-        title: t('全部供应商'),
+        title: t('Codex 模型目录'),
         count: currentModelCount,
         description: getVendorDescription('all'),
         rightContent: renderAllVendorsAvatar(),

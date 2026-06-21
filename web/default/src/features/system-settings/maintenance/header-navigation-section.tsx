@@ -21,6 +21,7 @@ import * as z from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import {
   Form,
   FormControl,
@@ -186,22 +187,22 @@ export function HeaderNavigationSection({
       enabledKey: 'pricingEnabled',
       requireAuthKey: 'pricingRequireAuth',
       requireAuthDependsOn: 'pricingEnabled',
-      title: t('Model Square'),
-      description: t('Public model catalog and pricing page.'),
-      requireAuthTitle: t('Require login to view models'),
+      title: t(CODEX_RELAY_COPY.navigation.publicPricing),
+      description: t(CODEX_RELAY_COPY.admin.headerPricingDescription),
+      requireAuthTitle: t(CODEX_RELAY_COPY.admin.requireCatalogLogin),
       requireAuthDescription: t(
-        'Visitors must authenticate before accessing the pricing directory.'
+        CODEX_RELAY_COPY.admin.requireCatalogLoginDescription
       ),
     },
     {
       enabledKey: 'rankingsEnabled',
       requireAuthKey: 'rankingsRequireAuth',
       requireAuthDependsOn: 'rankingsEnabled',
-      title: t('Rankings'),
-      description: t('Public rankings page based on live usage data.'),
-      requireAuthTitle: t('Require login to view rankings'),
+      title: t(CODEX_RELAY_COPY.admin.rankingsTitle),
+      description: t(CODEX_RELAY_COPY.admin.rankingsDescription),
+      requireAuthTitle: t(CODEX_RELAY_COPY.admin.requireRankingsLogin),
       requireAuthDescription: t(
-        'Visitors must authenticate before accessing the rankings page.'
+        CODEX_RELAY_COPY.admin.requireRankingsLoginDescription
       ),
     },
   ]

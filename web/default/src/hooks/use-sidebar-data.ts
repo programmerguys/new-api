@@ -34,6 +34,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { type SidebarData } from '@/components/layout/types'
 
 /**
@@ -101,7 +102,7 @@ export function useSidebarData(): SidebarData {
         title: t('Personal'),
         items: [
           {
-            title: t('Wallet'),
+            title: t(CODEX_RELAY_COPY.navigation.wallet),
             url: '/wallet',
             icon: Wallet,
           },
@@ -117,12 +118,12 @@ export function useSidebarData(): SidebarData {
         title: t('Admin'),
         items: [
           {
-            title: t('Channels'),
+            title: t(CODEX_RELAY_COPY.navigation.channels),
             url: '/channels',
             icon: Radio,
           },
           {
-            title: t('Models'),
+            title: t(CODEX_RELAY_COPY.navigation.models),
             url: '/models/metadata',
             icon: Box,
           },
@@ -137,7 +138,7 @@ export function useSidebarData(): SidebarData {
             icon: Ticket,
           },
           {
-            title: t('Subscription Management'),
+            title: t(CODEX_RELAY_COPY.navigation.subscriptions),
             url: '/subscriptions',
             icon: CreditCard,
           },

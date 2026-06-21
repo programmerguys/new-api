@@ -61,7 +61,12 @@ const About = () => {
 
   const customDescription = (
     <div style={{ textAlign: 'center' }}>
-      <p>{t('可在设置页面设置关于内容，支持 HTML & Markdown')}</p>
+      <p>
+        {t(
+          'CyberPoet Codex 专注 Codex 订阅中转，为 ZCode、Codex CLI 和 Responses API 客户端提供低价、稳定的 relay 接入。',
+        )}
+      </p>
+      <p>{t('管理员可在设置页面补充服务说明，支持 HTML & Markdown')}</p>
       {t('New API项目仓库地址：')}
       <a
         href='https://github.com/QuantumNous/new-api'
@@ -145,7 +150,7 @@ const About = () => {
                 style={{ width: 150, height: 150 }}
               />
             }
-            description={t('管理员暂时未设置任何关于内容')}
+            description={t('管理员暂时未设置 CyberPoet Codex 关于内容')}
             style={emptyStyle}
           >
             {customDescription}

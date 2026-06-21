@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import {
   Form,
   FormControl,
@@ -71,7 +72,7 @@ export function SidebarModulesSection({
     },
     personal: {
       title: t('Personal area'),
-      description: t('Wallet management and personal preferences.'),
+      description: t(CODEX_RELAY_COPY.admin.sidebarPersonalDescription),
     },
     admin: {
       title: t('Admin area'),
@@ -117,8 +118,8 @@ export function SidebarModulesSection({
     },
     personal: {
       topup: {
-        title: t('Wallet'),
-        description: t('Top up balance and view billing history.'),
+        title: t(CODEX_RELAY_COPY.navigation.wallet),
+        description: t(CODEX_RELAY_COPY.admin.sidebarWalletDescription),
       },
       personal: {
         title: t('Profile'),
@@ -127,12 +128,12 @@ export function SidebarModulesSection({
     },
     admin: {
       channel: {
-        title: t('Channels'),
-        description: t('Configure upstream providers and routing.'),
+        title: t(CODEX_RELAY_COPY.navigation.channels),
+        description: t(CODEX_RELAY_COPY.admin.sidebarChannelsDescription),
       },
       models: {
-        title: t('Models'),
-        description: t('Manage catalog visibility and pricing.'),
+        title: t(CODEX_RELAY_COPY.navigation.models),
+        description: t(CODEX_RELAY_COPY.admin.sidebarModelsDescription),
       },
       redemption: {
         title: t('Redeem codes'),
@@ -147,8 +148,8 @@ export function SidebarModulesSection({
         description: t('Advanced platform configuration.'),
       },
       subscription: {
-        title: t('Subscription Management'),
-        description: t('Manage subscription plans and pricing.'),
+        title: t(CODEX_RELAY_COPY.navigation.subscriptions),
+        description: t(CODEX_RELAY_COPY.admin.sidebarSubscriptionsDescription),
       },
     },
   }

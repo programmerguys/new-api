@@ -24,6 +24,7 @@ import { StatusContext } from '../../context/Status';
 
 import DashboardHeader from './DashboardHeader';
 import StatsCards from './StatsCards';
+import StabilityOpsPanel from './StabilityOpsPanel';
 import ChartsPanel from './ChartsPanel';
 import ApiInfoPanel from './ApiInfoPanel';
 import AnnouncementsPanel from './AnnouncementsPanel';
@@ -180,6 +181,17 @@ const Dashboard = () => {
         getTrendSpec={getTrendSpec}
         CARD_PROPS={CARD_PROPS}
         CHART_CONFIG={CHART_CONFIG}
+      />
+
+      <StabilityOpsPanel
+        apiInfoData={apiInfoData}
+        uptimeData={dashboardData.uptimeData}
+        uptimeLoading={dashboardData.uptimeLoading}
+        performanceMetrics={dashboardData.performanceMetrics}
+        user={userState?.user}
+        isAdminUser={dashboardData.isAdminUser}
+        CARD_PROPS={CARD_PROPS}
+        t={dashboardData.t}
       />
 
       {/* API信息和图表面板 */}

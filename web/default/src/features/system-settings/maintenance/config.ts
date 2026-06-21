@@ -46,8 +46,8 @@ export const HEADER_NAV_DEFAULT: HeaderNavModulesConfig = {
     requireAuth: false,
   },
   rankings: {
-    enabled: true,
-    requireAuth: false,
+    enabled: false,
+    requireAuth: true,
   },
   docs: true,
   about: true,

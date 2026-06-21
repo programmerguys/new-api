@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { createSectionRegistry } from '@/features/system-settings/utils/section-registry'
 
 /**
@@ -24,7 +25,7 @@ import { createSectionRegistry } from '@/features/system-settings/utils/section-
 const MODELS_SECTIONS = [
   {
     id: 'metadata',
-    titleKey: 'Metadata',
+    titleKey: CODEX_RELAY_COPY.admin.modelSectionTitle,
     build: () => null, // Content is rendered directly in the page component
   },
   {

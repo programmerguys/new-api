@@ -2,9 +2,9 @@
 
 ![new-api](/web/default/public/logo.png)
 
-# New API
+# CyberPoet Codex / New API
 
-🍥 **次世代大規模モデルゲートウェイとAI資産管理システム**
+🍥 **開発ツール向けの低コストで安定した Codex サブスクリプションリレー**
 
 <p align="center">
   <a href="./README.zh_CN.md">简体中文</a> |
@@ -469,7 +469,7 @@ docker run --name new-api -d --restart always \
 
 <div align="center">
 
-### 💖 New APIをご利用いただきありがとうございます
+### 💖 CyberPoet Codex / New APIをご利用いただきありがとうございます
 
 このプロジェクトがあなたのお役に立てたなら、ぜひ ⭐️ スターをください！
 

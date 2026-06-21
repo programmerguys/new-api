@@ -43,7 +43,13 @@ export const useHeaderBar = ({ onMobileMenuToggle, drawerOpen }) => {
   const loading = statusState?.status === undefined;
   const isLoading = useMinimumLoadingTime(loading, 200);
 
-  const systemName = getSystemName();
+  const storedSystemName = getSystemName();
+  const systemName =
+    !storedSystemName ||
+    storedSystemName === 'New API' ||
+    storedSystemName === 'undefined'
+      ? 'CyberPoet Codex'
+      : storedSystemName;
   const logo = getLogo();
   const currentDate = new Date();
   const isNewYear = currentDate.getMonth() === 0 && currentDate.getDate() === 1;

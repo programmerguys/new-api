@@ -42,7 +42,7 @@ const ApiInfoPanel = ({
       title={
         <div className={FLEX_CENTER_GAP2}>
           <Server size={16} />
-          {t('API信息')}
+          {t('Codex 接入信息')}
         </div>
       }
       bodyStyle={{ padding: 0 }}
@@ -113,8 +113,10 @@ const ApiInfoPanel = ({
               darkModeImage={
                 <IllustrationConstructionDark style={ILLUSTRATION_SIZE} />
               }
-              title={t('暂无API信息')}
-              description={t('请联系管理员在系统设置中配置API信息')}
+              title={t('暂无 Codex 接入信息')}
+              description={t(
+                '请联系管理员配置 ZCode、Codex CLI 和 Responses API 的 Base URL',
+              )}
             />
           </div>
         )}

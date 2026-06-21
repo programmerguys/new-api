@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useMemo } from 'react'
 import { type ColumnDef } from '@tanstack/react-table'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { formatQuota } from '@/lib/format'
 import { BadgeCell } from '@/components/data-table'
 import { GroupBadge } from '@/components/group-badge'
@@ -44,7 +45,7 @@ export function useSubscriptionsColumns(): ColumnDef<PlanRecord>[] {
       {
         accessorFn: (row) => row.plan.title,
         id: 'title',
-        header: t('Plan'),
+        header: t(CODEX_RELAY_COPY.admin.planColumn),
         meta: { mobileTitle: true },
         cell: ({ row }) => {
           const plan = row.original.plan
@@ -130,7 +131,7 @@ export function useSubscriptionsColumns(): ColumnDef<PlanRecord>[] {
       },
       {
         id: 'payment',
-        header: t('Payment Channel'),
+        header: t(CODEX_RELAY_COPY.admin.paymentColumn),
         meta: { mobileHidden: true },
         cell: ({ row }) => {
           const plan = row.original.plan
@@ -160,7 +161,7 @@ export function useSubscriptionsColumns(): ColumnDef<PlanRecord>[] {
       },
       {
         id: 'total_amount',
-        header: t('Plan Quota'),
+        header: t(CODEX_RELAY_COPY.admin.relayQuotaLabel),
         meta: { mobileHidden: true },
         cell: ({ row }) => {
           const total = Number(row.original.plan.total_amount || 0)

@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { Activity, BarChart3, WalletCards } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { formatQuota } from '@/lib/format'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { UserWalletData } from '../types'
@@ -47,21 +48,21 @@ export function WalletStatsCard(props: WalletStatsCardProps) {
 
   const stats = [
     {
-      label: t('Current Balance'),
+      label: t(CODEX_RELAY_COPY.wallet.balanceLabel),
       value: formatQuota(props.user?.quota ?? 0),
-      description: t('Remaining quota'),
+      description: t(CODEX_RELAY_COPY.wallet.balanceDescription),
       icon: WalletCards,
     },
     {
-      label: t('Total Usage'),
+      label: t(CODEX_RELAY_COPY.wallet.usageLabel),
       value: formatQuota(props.user?.used_quota ?? 0),
-      description: t('Total consumed quota'),
+      description: t(CODEX_RELAY_COPY.wallet.usageDescription),
       icon: BarChart3,
     },
     {
-      label: t('API Requests'),
+      label: t(CODEX_RELAY_COPY.wallet.requestsLabel),
       value: (props.user?.request_count ?? 0).toLocaleString(),
-      description: t('Total requests made'),
+      description: t(CODEX_RELAY_COPY.wallet.requestsDescription),
       icon: Activity,
     },
   ]

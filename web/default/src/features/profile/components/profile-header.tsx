@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { Activity, BarChart3, WalletCards } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getUserAvatarFallback, getUserAvatarStyle } from '@/lib/avatar'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { formatCompactNumber, formatQuota } from '@/lib/format'
 import { getRoleLabel } from '@/lib/roles'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -83,21 +84,21 @@ export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
   const roleLabel = getRoleLabel(profile.role)
   const stats = [
     {
-      label: t('Current Balance'),
+      label: t(CODEX_RELAY_COPY.wallet.balanceLabel),
       value: formatQuota(profile.quota),
-      description: t('Remaining quota'),
+      description: t(CODEX_RELAY_COPY.wallet.balanceDescription),
       icon: WalletCards,
     },
     {
-      label: t('Total Usage'),
+      label: t(CODEX_RELAY_COPY.wallet.usageLabel),
       value: formatQuota(profile.used_quota),
-      description: t('Total consumed quota'),
+      description: t(CODEX_RELAY_COPY.wallet.usageDescription),
       icon: BarChart3,
     },
     {
-      label: t('API Requests'),
+      label: t(CODEX_RELAY_COPY.wallet.requestsLabel),
       value: formatCompactNumber(profile.request_count),
-      description: t('Total requests made'),
+      description: t(CODEX_RELAY_COPY.wallet.requestsDescription),
       icon: Activity,
     },
   ]

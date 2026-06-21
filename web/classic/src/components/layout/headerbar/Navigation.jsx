@@ -35,8 +35,11 @@ const Navigation = ({
     const spacingClasses = isMobile ? 'p-1' : 'p-2';
 
     const commonLinkClasses = `${baseClasses} ${spacingClasses} ${hoverClasses}`;
+    const visibleLinks = isMobile
+      ? mainNavLinks.filter((link) => ['home', 'console'].includes(link.itemKey))
+      : mainNavLinks;
 
-    return mainNavLinks.map((link) => {
+    return visibleLinks.map((link) => {
       const linkContent = <span>{link.text}</span>;
 
       if (link.isExternal) {

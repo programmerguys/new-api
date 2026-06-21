@@ -55,6 +55,10 @@ func (a *Adaptor) ConvertEmbeddingRequest(c *gin.Context, info *relaycommon.Rela
 func (a *Adaptor) ConvertOpenAIResponsesRequest(c *gin.Context, info *relaycommon.RelayInfo, request dto.OpenAIResponsesRequest) (any, error) {
 	isCompact := info != nil && info.RelayMode == relayconstant.RelayModeResponsesCompact
 
+	if err := normalizeCodexResponsesInput(&request); err != nil {
+		return nil, err
+	}
+
 	if info != nil && info.ChannelSetting.SystemPrompt != "" {
 		systemPrompt := info.ChannelSetting.SystemPrompt
 
@@ -101,10 +105,42 @@ func (a *Adaptor) ConvertOpenAIResponsesRequest(c *gin.Context, info *relaycommo
 	}
 	// codex: store must be false
 	request.Store = json.RawMessage("false")
+	request.Stream = boolPtr(true)
+	request.PromptCacheRetention = nil
 	// rm max_output_tokens
 	request.MaxOutputTokens = nil
 	request.Temperature = nil
 	return request, nil
+}
+
+type codexInputMessage struct {
+	Role    string `json:"role"`
+	Content string `json:"content"`
+}
+
+func normalizeCodexResponsesInput(request *dto.OpenAIResponsesRequest) error {
+	if request == nil || common.GetJsonType(request.Input) != "string" {
+		return nil
+	}
+
+	var input string
+	if err := common.Unmarshal(request.Input, &input); err != nil {
+		return err
+	}
+
+	normalized, err := common.Marshal([]codexInputMessage{{
+		Role:    "user",
+		Content: input,
+	}})
+	if err != nil {
+		return err
+	}
+	request.Input = normalized
+	return nil
+}
+
+func boolPtr(value bool) *bool {
+	return &value
 }
 
 func (a *Adaptor) DoRequest(c *gin.Context, info *relaycommon.RelayInfo, requestBody io.Reader) (any, error) {
@@ -123,7 +159,7 @@ func (a *Adaptor) DoResponse(c *gin.Context, resp *http.Response, info *relaycom
 	if info.IsStream {
 		return openai.OaiResponsesStreamHandler(c, info, resp)
 	}
-	return openai.OaiResponsesHandler(c, info, resp)
+	return codexResponsesStreamToNonStreamHandler(c, info, resp)
 }
 
 func (a *Adaptor) GetModelList() []string {
@@ -182,7 +218,7 @@ func (a *Adaptor) SetupRequestHeader(c *gin.Context, req *http.Header, info *rel
 	// Clients may omit it or include parameters like `application/json; charset=utf-8`,
 	// which can be rejected by the upstream. Force the exact media type.
 	req.Set("Content-Type", "application/json")
-	if info.IsStream {
+	if info.RelayMode == relayconstant.RelayModeResponses || info.IsStream {
 		req.Set("Accept", "text/event-stream")
 	} else if req.Get("Accept") == "" {
 		req.Set("Accept", "application/json")

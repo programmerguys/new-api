@@ -75,7 +75,7 @@ const SubscriptionsTable = (subscriptionsData) => {
           darkModeImage={
             <IllustrationNoResultDark style={{ width: 150, height: 150 }} />
           }
-          description={t('暂无订阅套餐')}
+          description={t('暂无 Codex 订阅套餐')}
           style={{ padding: 30 }}
         />
       }

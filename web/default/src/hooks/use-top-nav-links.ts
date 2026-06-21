@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/auth-store'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { parseHeaderNavModulesFromStatus } from '@/lib/nav-modules'
 import { useStatus } from '@/hooks/use-status'
 
@@ -75,14 +76,22 @@ export function useTopNavLinks(): TopNavLink[] {
   const pricing = modules?.pricing
   if (pricing && typeof pricing === 'object' && pricing.enabled) {
     const requiresAuth = pricing.requireAuth && !isAuthed
-    links.push({ title: t('Model Square'), href: '/pricing', requiresAuth })
+    links.push({
+      title: t(CODEX_RELAY_COPY.navigation.publicPricing),
+      href: '/pricing',
+      requiresAuth,
+    })
   }
 
-  // Rankings
+  // Optional service signals
   const rankings = modules?.rankings
   if (rankings && typeof rankings === 'object' && rankings.enabled) {
     const requiresAuth = rankings.requireAuth && !isAuthed
-    links.push({ title: t('Rankings'), href: '/rankings', requiresAuth })
+    links.push({
+      title: t(CODEX_RELAY_COPY.admin.rankingsTitle),
+      href: '/rankings',
+      requiresAuth,
+    })
   }
 
   // Docs (supports external links)

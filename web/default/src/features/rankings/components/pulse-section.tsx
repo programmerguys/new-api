@@ -42,8 +42,8 @@ export function PulseSection(props: PulseSectionProps) {
   return (
     <section className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
       <PulseCard
-        title={t('Trending up')}
-        description={t('Models climbing the leaderboard')}
+        title={t('Demand rising')}
+        description={t('Codex relay models gaining usage share')}
         icon={<TrendingUp className='size-4 text-emerald-500' />}
       >
         {props.movers.length === 0 ? (
@@ -58,8 +58,8 @@ export function PulseSection(props: PulseSectionProps) {
       </PulseCard>
 
       <PulseCard
-        title={t('Trending down')}
-        description={t('Models losing positions')}
+        title={t('Demand cooling')}
+        description={t('Codex relay models losing usage share')}
         icon={<TrendingDown className='size-4 text-rose-500' />}
       >
         {props.droppers.length === 0 ? (

@@ -22,6 +22,8 @@ tiktoken_cache
 .gocache
 .gomodcache/
 .cache
+output/
+.playwright-cli/
 plans
 .claude
 .cursor
