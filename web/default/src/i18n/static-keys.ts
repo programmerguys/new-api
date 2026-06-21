@@ -27,11 +27,11 @@ export const STATIC_I18N_KEYS = [
   'Docs',
   'About',
 
-  // CyberPoet Codex relay positioning
-  'CyberPoet Codex',
-  'CyberPoet Codex &lt;noreply@example.com&gt;',
-  'CyberPoet Codex focuses on stable Codex subscription relay...',
-  'e.g. CyberPoet Codex Console',
+  // 开工派 Codex relay positioning
+  '开工派 Codex',
+  '开工派 Codex &lt;noreply@example.com&gt;',
+  '开工派 Codex 专注于稳定的 Codex 订阅中转...',
+  'e.g. 开工派 Codex Console',
   'Codex Subscription Relay',
   'Low-cost stable Codex relay',
   'Codex subscription relay for ZCode, Codex CLI and compatible Responses API clients. Lower monthly cost, stable routing, stream and non-stream support.',
@@ -42,7 +42,7 @@ export const STATIC_I18N_KEYS = [
   'Relay Channels',
   'Relay Catalog',
   'Codex Plans',
-  'CyberPoet Codex currently has {{count}} relay models enabled',
+  '开工派 Codex currently offers {{count}} relay models',
   'Compare Codex-compatible Responses API models, relay pricing, endpoint support, and routing groups for ZCode and Codex CLI.',
   'Search Codex model, provider, endpoint, or tag...',
   'Filter Codex relay models by provider, group, endpoint type, and tags.',

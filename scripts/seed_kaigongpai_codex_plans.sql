@@ -2,15 +2,15 @@ begin;
 
 insert into options ("key", value)
 values
-  ('SystemName', 'CyberPoet Codex'),
+  ('SystemName', '开工派 Codex'),
   ('ServerAddress', 'https://ai.kaigongpai.com'),
   ('general_setting.docs_link', '/about'),
   ('HeaderNavModules', '{"home":true,"console":true,"pricing":{"enabled":true,"requireAuth":false},"rankings":{"enabled":false,"requireAuth":true},"docs":true,"about":true}'),
-  ('Notice', 'CyberPoet Codex focuses on stable Codex subscription relay for ZCode, Codex CLI, and Responses API clients.'),
-  ('About', 'CyberPoet Codex provides cost-effective Codex subscription relay capacity with predictable monthly plans and stable routing.'),
-  ('console_setting.api_info', '[{"url":"https://ai.kaigongpai.com/v1","route":"Codex subscription relay","description":"Stable, cost-effective Codex access for ZCode and Codex CLI clients.","color":"cyan"},{"url":"https://ai.kaigongpai.com/v1/responses","route":"Responses API","description":"Primary endpoint for Codex-compatible Responses API agent sessions.","color":"blue"}]'),
-  ('console_setting.announcements', '[{"content":"CyberPoet Codex is focused on stable Codex subscription relay for ZCode, Codex CLI, and Responses API clients.","publishDate":"2026-06-19T00:00:00Z","type":"success","extra":"Use subscription plans for predictable monthly capacity."}]'),
-  ('console_setting.faq', '[{"question":"CyberPoet Codex 适合什么客户端？","answer":"优先面向 ZCode、Codex CLI 以及直接调用 Responses API 的 Agent 工作流，目标是稳定、低延迟和高性价比。"},{"question":"套餐额度如何理解？","answer":"套餐额度用于 Codex 订阅中转请求，适合固定月度预算和持续开发场景；高频团队可选择更高档位获得更充足的月度容量。"},{"question":"是否支持非 Codex 模型？","answer":"当前默认定位是 CyberPoet Codex，主线是 Codex 订阅中转、Responses API 和开发工具接入；其它模型以管理员开放的渠道和价格为准。"}]')
+  ('Notice', '开工派 Codex 专注于稳定的 Codex 订阅中转，面向 ZCode、Codex CLI 和 Responses API 客户端。'),
+  ('About', '开工派 Codex 提供高性价比 Codex 订阅中转容量，配合清晰的月度套餐和稳定路由。'),
+  ('console_setting.api_info', '[{"url":"https://ai.kaigongpai.com/v1","route":"Codex subscription relay","description":"稳定、高性价比的 Codex 接入，面向 ZCode 和 Codex CLI 客户端。","color":"cyan"},{"url":"https://ai.kaigongpai.com/v1/responses","route":"Responses API","description":"Codex 兼容 Responses API Agent 会话主入口。","color":"blue"}]'),
+  ('console_setting.announcements', '[{"content":"开工派 Codex 专注于稳定的 Codex 订阅中转，面向 ZCode、Codex CLI 和 Responses API 客户端。","publishDate":"2026-06-19T00:00:00Z","type":"success","extra":"使用订阅套餐获得可预测的月度容量。"}]'),
+  ('console_setting.faq', '[{"question":"开工派 Codex 适合什么客户端？","answer":"优先面向 ZCode、Codex CLI 以及直接调用 Responses API 的 Agent 工作流，目标是稳定、低延迟和高性价比。"},{"question":"套餐额度如何理解？","answer":"套餐额度用于 Codex 订阅中转请求，适合固定月度预算和持续开发场景；高频团队可选择更高档位获得更充足的月度容量。"},{"question":"是否支持非 Codex 模型？","answer":"当前默认定位是开工派 Codex，主线是 Codex 订阅中转、Responses API 和开发工具接入；其它模型以管理员开放的渠道和价格为准。"}]')
 on conflict ("key") do update
 set value = excluded.value;
 

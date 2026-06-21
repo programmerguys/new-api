@@ -27,7 +27,7 @@ import {
 const defaultSiteSettings: SiteSettings = {
   'theme.frontend': 'default',
   Notice: '',
-  SystemName: 'CyberPoet Codex',
+  SystemName: '开工派 Codex',
   Logo: '',
   Footer: '',
   About: '',

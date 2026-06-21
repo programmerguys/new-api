@@ -50,7 +50,7 @@ export function SystemBrand(props: SystemBrandProps) {
   const { logo } = useSystemConfig()
 
   const variant = props.variant ?? 'sidebar'
-  const name = status?.system_name || props.defaultName || 'CyberPoet Codex'
+  const name = status?.system_name || props.defaultName || '开工派 Codex'
   const version =
     status?.version || props.defaultVersion || t('Unknown version')
 

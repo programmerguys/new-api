@@ -272,7 +272,7 @@ export function EmailSettingsSection({
                   <Input
                     autoComplete='off'
                     placeholder={t(
-                      'CyberPoet Codex &lt;noreply@example.com&gt;'
+                      '开工派 Codex &lt;noreply@example.com&gt;'
                     )}
                     {...field}
                     onChange={(event) => field.onChange(event.target.value)}

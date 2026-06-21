@@ -2,7 +2,7 @@
 
 ![new-api](/web/default/public/logo.png)
 
-# CyberPoet Codex / New API
+# 开工派 Codex / New API
 
 🍥 **開発ツール向けの低コストで安定した Codex サブスクリプションリレー**
 
@@ -469,7 +469,7 @@ docker run --name new-api -d --restart always \
 
 <div align="center">
 
-### 💖 CyberPoet Codex / New APIをご利用いただきありがとうございます
+### 💖 开工派 Codex / New APIをご利用いただきありがとうございます
 
 このプロジェクトがあなたのお役に立てたなら、ぜひ ⭐️ スターをください！
 

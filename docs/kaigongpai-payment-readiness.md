@@ -1,6 +1,6 @@
-# CyberPoet Codex Payment Readiness
+# 开工派 Codex Payment Readiness
 
-本文档记录 CyberPoet Codex 订阅套餐支付闭环的只读 readiness 口径。敏感配置只记录字段状态，不记录 secret、token、API key、银行卡或 webhook secret 原值。
+本文档记录 开工派 Codex 订阅套餐支付闭环的只读 readiness 口径。敏感配置只记录字段状态，不记录 secret、token、API key、银行卡或 webhook secret 原值。
 
 ## 订阅套餐链路
 
@@ -29,7 +29,7 @@
 运行：
 
 ```bash
-scripts/check_cyberpoet_payment_readiness.sh
+scripts/check_kaigongpai_payment_readiness.sh
 ```
 
 可选环境变量：

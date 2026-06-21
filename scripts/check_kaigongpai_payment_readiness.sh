@@ -439,7 +439,7 @@ check_plans() {
 }
 
 main() {
-  printf 'CyberPoet Codex payment readiness check\n'
+  printf '开工派 Codex payment readiness check\n'
   printf 'public_base_url=%s db_container=%s db_name=%s\n' "$PUBLIC_BASE_URL" "$DB_CONTAINER" "$DB_NAME"
   printf '\n'
 

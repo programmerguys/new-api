@@ -12,7 +12,7 @@ const helpText = `Codex Responses API smoke test
 
 Usage:
   BASE_URL=https://ai.kaigongpai.com/v1 \\
-  API_KEY="$CYBERPOET_CODEX_API_KEY" \\
+  API_KEY="$KAIGONGPAI_CODEX_API_KEY" \\
   MODEL=gpt-5.5 \\
   node scripts/codex_responses_smoke.mjs
 
@@ -35,7 +35,7 @@ Options:
 
 Environment:
   BASE_URL, API_KEY, API_KEY_FILE, MODEL, EXPECT_AUTH_FAILURE, TIMEOUT_MS
-  CYBERPOET_CODEX_BASE_URL, CYBERPOET_CODEX_API_KEY, CYBERPOET_CODEX_MODEL
+  KAIGONGPAI_CODEX_BASE_URL, KAIGONGPAI_CODEX_API_KEY, KAIGONGPAI_CODEX_MODEL
 `;
 
 const secretPatterns = [
@@ -107,7 +107,7 @@ const normalizeHeaderMap = (headers) => {
 const buildHeaders = ({ apiKey, accept = 'application/json', json = false }) => {
   const headers = {
     accept,
-    'user-agent': 'cyberpoet-codex-smoke/1.0',
+    'user-agent': 'kaigongpai-codex-smoke/1.0',
   };
   if (json) headers['content-type'] = 'application/json';
   if (apiKey) headers.authorization = `Bearer ${apiKey}`;
@@ -488,10 +488,10 @@ export const runSmoke = async ({
 
 export const parseArgsForSmoke = (argv, env = process.env) => {
   const options = {
-    baseUrl: env.BASE_URL || env.CYBERPOET_CODEX_BASE_URL || DEFAULT_BASE_URL,
-    apiKey: env.API_KEY || env.CYBERPOET_CODEX_API_KEY || '',
+    baseUrl: env.BASE_URL || env.KAIGONGPAI_CODEX_BASE_URL || DEFAULT_BASE_URL,
+    apiKey: env.API_KEY || env.KAIGONGPAI_CODEX_API_KEY || '',
     apiKeyFile: env.API_KEY_FILE || '',
-    model: env.MODEL || env.CYBERPOET_CODEX_MODEL || DEFAULT_MODEL,
+    model: env.MODEL || env.KAIGONGPAI_CODEX_MODEL || DEFAULT_MODEL,
     timeoutMs: parseNumber(env.TIMEOUT_MS, DEFAULT_TIMEOUT_MS),
     expectAuthFailure: parseBool(env.EXPECT_AUTH_FAILURE),
     modelsRequired: false,

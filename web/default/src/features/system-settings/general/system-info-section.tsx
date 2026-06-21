@@ -207,7 +207,7 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
                   <FormItem>
                     <FormLabel>{t('System Name')}</FormLabel>
                     <FormControl>
-                      <Input placeholder={t('CyberPoet Codex')} {...field} />
+                      <Input placeholder={t('开工派 Codex')} {...field} />
                     </FormControl>
                     <FormDescription>
                       {t('The name displayed across the application')}
@@ -314,7 +314,7 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
                       <FormControl>
                         <Textarea
                           placeholder={t(
-                            'CyberPoet Codex focuses on stable Codex subscription relay...'
+                            '开工派 Codex 专注于稳定的 Codex 订阅中转...'
                           )}
                           rows={6}
                           {...field}

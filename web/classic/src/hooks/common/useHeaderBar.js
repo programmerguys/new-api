@@ -48,7 +48,7 @@ export const useHeaderBar = ({ onMobileMenuToggle, drawerOpen }) => {
     !storedSystemName ||
     storedSystemName === 'New API' ||
     storedSystemName === 'undefined'
-      ? 'CyberPoet Codex'
+      ? '开工派 Codex'
       : storedSystemName;
   const logo = getLogo();
   const currentDate = new Date();

@@ -5,15 +5,15 @@ import { execFileSync } from 'node:child_process';
 const DEFAULT_DB_CONTAINER = process.env.DB_CONTAINER || 'codex-relay-postgres';
 const DEFAULT_DB_USER = process.env.DB_USER || 'root';
 const DEFAULT_DB_NAME = process.env.DB_NAME || 'new-api';
-const PRODUCT_NAME = 'CyberPoet Codex';
-const PRODUCT_LOOKUP_KEY = 'cyberpoet_codex_subscription_relay_live';
+const PRODUCT_NAME = '开工派 Codex';
+const PRODUCT_LOOKUP_KEY = 'kaigongpai_codex_subscription_relay_live';
 
 const args = new Set(process.argv.slice(2));
 const apply = args.has('--apply');
 
 function usage() {
   console.log(`Usage:
-  node scripts/sync_cyberpoet_stripe_prices.mjs [--apply]
+  node scripts/sync_kaigongpai_stripe_prices.mjs [--apply]
 
 Creates or reuses Stripe recurring prices for enabled subscription_plans and writes
 the resulting price ids back to subscription_plans.stripe_price_id.
@@ -189,7 +189,7 @@ async function ensurePrices({ key, product, plans }) {
   const results = [];
 
   for (const plan of plans) {
-    const lookupKey = `cyberpoet_codex_${slugify(plan.title)}_${plan.durationValue}_${plan.durationUnit}_${plan.currency}_live`;
+    const lookupKey = `kaigongpai_codex_${slugify(plan.title)}_${plan.durationValue}_${plan.durationUnit}_${plan.currency}_live`;
     const cents = centsFromDecimal(plan.priceAmount);
     const existing = priceByLookup.get(lookupKey);
 

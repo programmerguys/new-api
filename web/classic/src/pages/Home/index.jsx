@@ -138,7 +138,7 @@ const Home = () => {
                   <h1
                     className={`text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-semi-color-text-0 leading-tight ${isChinese ? 'tracking-wide md:tracking-wider' : ''}`}
                   >
-                    CyberPoet Codex
+                    开工派 Codex
                     <br />
                     <span className='shine-text'>
                       {t('低价稳定的 Codex relay')}

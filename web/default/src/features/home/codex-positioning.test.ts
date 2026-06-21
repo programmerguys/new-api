@@ -6,9 +6,9 @@ import {
   CODEX_SUPPORTED_TOOLS,
 } from './codex-positioning'
 
-describe('CyberPoet Codex positioning', () => {
+describe('开工派 Codex positioning', () => {
   test('keeps the public brand focused on Codex subscription relay', () => {
-    expect(CODEX_HOME_POSITIONING.brandName).toBe('CyberPoet Codex')
+    expect(CODEX_HOME_POSITIONING.brandName).toBe('开工派 Codex')
     expect(CODEX_HOME_POSITIONING.heroTitle).toContain('Codex')
     expect(CODEX_HOME_POSITIONING.heroSubtitle).toContain('ZCode')
     expect(CODEX_HOME_POSITIONING.heroSubtitle).toContain('Codex CLI')
@@ -45,7 +45,7 @@ describe('CyberPoet Codex positioning', () => {
   })
 
   test('preserves protected New API identity in browser metadata', () => {
-    expect(CODEX_RELAY_COPY.metadata.htmlTitle).toContain('CyberPoet Codex')
+    expect(CODEX_RELAY_COPY.metadata.htmlTitle).toContain('开工派 Codex')
     expect(CODEX_RELAY_COPY.metadata.htmlTitle).toContain('New API')
     expect(CODEX_RELAY_COPY.metadata.description).toContain('Responses API')
   })
