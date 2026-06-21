@@ -21,7 +21,7 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-export const DEFAULT_SYSTEM_NAME = 'CyberPoet Codex'
+export const DEFAULT_SYSTEM_NAME = '开工派 Codex'
 export const DEFAULT_LOGO = '/logo.png'
 
 // LocalStorage Keys

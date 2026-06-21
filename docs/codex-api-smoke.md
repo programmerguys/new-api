@@ -1,4 +1,4 @@
-# CyberPoet Codex API 冒烟测试
+# 开工派 Codex API 冒烟测试
 
 本文档记录 ZCode / Codex CLI / Responses API 接入前的最小线上冒烟方式。目标是可重复、隔离、低消耗，并且不在日志、报告或 git 中写入任何 API key、token、OAuth 材料或 Authorization 原文。
 
@@ -14,11 +14,11 @@
 
 ### Base URL 配置
 
-- 公开 CyberPoet Codex base URL：`https://ai.kaigongpai.com/v1`。
-- 文档信源：`docs/cyberpoet-codex.md`。
+- 公开 开工派 Codex base URL：`https://ai.kaigongpai.com/v1`。
+- 文档信源：`docs/kaigongpai-codex.md`。
 - 控制台默认 API 信息：`setting/console_setting/config.go` 的 `defaultApiInfo`。
-- 初始化数据：`scripts/seed_cyberpoet_codex_plans.sql` 的 `console_setting.api_info`。
-- 本机用户级 Codex 配置发现了 `wire_api = "responses"` 的 provider 配置，但当前 base URL 指向第三方 UniAPI，env key 为 `UNIAPI_API_KEY`。该 key 不属于 CyberPoet Codex 专用测试 key，本次未用于 CyberPoet 线上 Responses 请求。
+- 初始化数据：`scripts/seed_kaigongpai_codex_plans.sql` 的 `console_setting.api_info`。
+- 本机用户级 Codex 配置发现了 `wire_api = "responses"` 的 provider 配置，但当前 base URL 指向第三方 UniAPI，env key 为 `UNIAPI_API_KEY`。该 key 不属于 开工派 Codex 专用测试 key，本次未用于 开工派 线上 Responses 请求。
 
 ## 脚本
 
@@ -32,7 +32,7 @@ scripts/codex_responses_smoke.mjs
 
 ```bash
 BASE_URL=https://ai.kaigongpai.com/v1 \
-API_KEY="$CYBERPOET_CODEX_API_KEY" \
+API_KEY="$KAIGONGPAI_CODEX_API_KEY" \
 MODEL=gpt-5.5 \
 node scripts/codex_responses_smoke.mjs
 ```
@@ -60,7 +60,7 @@ node scripts/codex_responses_smoke.mjs --expect-auth-failure
 
 ## 2026-06-19 负向线上结果
 
-本机未发现 `CYBERPOET_CODEX_API_KEY` 或 `API_KEY` 中可确认归属为 CyberPoet Codex 的测试 key；为避免误用第三方 provider key 或消耗 ChatGPT/Codex 重置机会，本次只做无 key 负向验证。
+本机未发现 `KAIGONGPAI_CODEX_API_KEY` 或 `API_KEY` 中可确认归属为 开工派 Codex 的测试 key；为避免误用第三方 provider key 或消耗 ChatGPT/Codex 重置机会，本次只做无 key 负向验证。
 
 命令：
 
@@ -82,7 +82,7 @@ node scripts/codex_responses_smoke.mjs --expect-auth-failure
 
 ## Authenticated 冒烟完成标准
 
-拿到归属明确的 CyberPoet Codex 用户 API key 后，运行最小鉴权命令。成功标准：
+拿到归属明确的 开工派 Codex 用户 API key 后，运行最小鉴权命令。成功标准：
 
 - `/v1/models` 若启用，返回 JSON object 且 `data` 为 list，或明确 not-applicable。
 - `stream=false` 返回 HTTP 2xx、JSON object、`output` 为 list。

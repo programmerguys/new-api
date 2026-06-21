@@ -94,7 +94,7 @@ const PageLayout = () => {
       (!storedSystemName ||
       storedSystemName === 'New API' ||
       storedSystemName === 'undefined'
-        ? 'CyberPoet Codex'
+        ? '开工派 Codex'
         : storedSystemName);
     if (systemName) {
       document.title = systemName;

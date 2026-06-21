@@ -72,7 +72,7 @@ const CONTENT_TEXTS = {
   all: {
     description: (t) =>
       t(
-        '查看 CyberPoet Codex 当前可用的 Codex / Responses 模型、倍率和端点，适合 ZCode、Codex CLI 与 Responses API 客户端接入前核对。',
+        '查看 开工派 Codex 当前可用的 Codex / Responses 模型、倍率和端点，适合 ZCode、Codex CLI 与 Responses API 客户端接入前核对。',
       ),
   },
   fallback: {

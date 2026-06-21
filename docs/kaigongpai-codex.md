@@ -1,12 +1,12 @@
-# CyberPoet Codex 配置指南
+# 开工派 Codex 配置指南
 
-CyberPoet Codex 是专注 Codex 订阅中转的 New API 部署口径，面向 ZCode、Codex CLI 和 OpenAI Responses API 兼容客户端。用户侧只需要购买套餐、生成站内 API Key、配置统一 Base URL，就可以用更低月费获得稳定的 Codex 风格开发工作流；不需要接触上游账号、OAuth token、cookie 或其它敏感材料。
+开工派 Codex 是专注 Codex 订阅中转的 New API 部署口径，面向 ZCode、Codex CLI 和 OpenAI Responses API 兼容客户端。用户侧只需要购买套餐、生成站内 API Key、配置统一 Base URL，就可以用更低月费获得稳定的 Codex 风格开发工作流；不需要接触上游账号、OAuth token、cookie 或其它敏感材料。
 
 ## 产品定位
 
 | 维度 | 口径 |
 |------|------|
-| 产品名称 | CyberPoet Codex |
+| 产品名称 | 开工派 Codex |
 | 核心定位 | Codex Subscription Relay |
 | 优先场景 | ZCode、Codex CLI、OpenAI Responses API 兼容客户端 |
 | API Base URL | `https://ai.kaigongpai.com/v1` |
@@ -14,13 +14,13 @@ CyberPoet Codex 是专注 Codex 订阅中转的 New API 部署口径，面向 ZC
 | 主接口 | `POST /v1/responses` |
 | 响应模式 | 支持 stream 与 non-stream |
 
-CyberPoet Codex 的首要目标是让 Codex 风格的开发工作流更便宜、更稳定、更容易接入。公开文案应优先讲 Codex relay、Responses API、开发工具配置和套餐权益，不要把它包装成泛用模型市场或全模型供应商聚合站。
+开工派 Codex 的首要目标是让 Codex 风格的开发工作流更便宜、更稳定、更容易接入。公开文案应优先讲 Codex relay、Responses API、开发工具配置和套餐权益，不要把它包装成泛用模型市场或全模型供应商聚合站。
 
 ## 3 步接入
 
 ### 1. 购买套餐
 
-登录 CyberPoet Codex 控制台，进入套餐或钱包页面，选择适合当前开发强度的 Codex relay 月度套餐。首次接入建议从 Starter 开始验证支付、Base URL、API Key 和客户端配置；日常或团队高频使用再切换到 Standard、Pro 或 Team。
+登录开工派 Codex 控制台，进入套餐或钱包页面，选择适合当前开发强度的 Codex relay 月度套餐。首次接入建议从 Starter 开始验证支付、Base URL、API Key 和客户端配置；日常或团队高频使用再切换到 Standard、Pro 或 Team。
 
 套餐购买完成后，以控制台显示的订阅状态、剩余额度和可用模型为准；公开文档只给上手路径和默认口径。
 
@@ -38,7 +38,7 @@ API Key 只应该放在本机环境变量、系统 secret manager、CI secret �
 |------|----|
 | Base URL | `https://ai.kaigongpai.com/v1` |
 | Endpoint | `/v1/responses` |
-| API Key | 控制台生成的 CyberPoet Codex 用户 API Key |
+| API Key | 控制台生成的开工派 Codex 用户 API Key |
 
 如果客户端要求填写完整接口地址，使用 `https://ai.kaigongpai.com/v1/responses`；如果客户端把 Base URL 和 path 分开填写，Base URL 只填 `https://ai.kaigongpai.com/v1`，不要重复拼成 `/v1/v1/responses`。
 
@@ -65,11 +65,11 @@ API Key 只应该放在本机环境变量、系统 secret manager、CI secret �
 |------|----|
 | Provider | Responses API compatible |
 | Base URL | `https://ai.kaigongpai.com/v1` |
-| API Key | CyberPoet Codex 控制台生成的用户 API Key |
+| API Key | 开工派 Codex 控制台生成的用户 API Key |
 | Endpoint | `/v1/responses` |
 | Model | 使用控制台展示的 Codex 模型名 |
 
-如果客户端同时支持 Chat Completions 和 Responses API，优先选择 Responses API。CyberPoet Codex 的 Codex relay 路径以 `/v1/responses` 为主，不以 `/v1/chat/completions` 作为核心入口。
+如果客户端同时支持 Chat Completions 和 Responses API，优先选择 Responses API。开工派 Codex 的 Codex relay 路径以 `/v1/responses` 为主，不以 `/v1/chat/completions` 作为核心入口。
 
 ### Codex CLI
 
@@ -77,12 +77,12 @@ Codex CLI 的 provider 配置应写在用户级 `~/.codex/config.toml`，不要�
 
 ```toml
 model = "<console-codex-model-name>"
-model_provider = "cyberpoet-codex"
+model_provider = "kaigongpai-codex"
 
-[model_providers.cyberpoet-codex]
-name = "CyberPoet Codex"
+[model_providers.kaigongpai-codex]
+name = "开工派 Codex"
 base_url = "https://ai.kaigongpai.com/v1"
-env_key = "CYBERPOET_CODEX_API_KEY"
+env_key = "KAIGONGPAI_CODEX_API_KEY"
 wire_api = "responses"
 request_max_retries = 4
 stream_max_retries = 5
@@ -92,7 +92,7 @@ stream_idle_timeout_ms = 300000
 API Key 放到本机环境变量或系统 secret manager 中，不要写进 README、脚本、日志或 git：
 
 ```bash
-export CYBERPOET_CODEX_API_KEY="<your-cyberpoet-codex-api-key>"
+export KAIGONGPAI_CODEX_API_KEY="<your-kaigongpai-codex-api-key>"
 ```
 
 参考：OpenAI Codex 配置文档 `https://developers.openai.com/codex/config-reference#configtoml`。
@@ -103,11 +103,11 @@ export CYBERPOET_CODEX_API_KEY="<your-cyberpoet-codex-api-key>"
 
 ```bash
 curl https://ai.kaigongpai.com/v1/responses \
-  -H "Authorization: Bearer <your-cyberpoet-codex-api-key>" \
+  -H "Authorization: Bearer <your-kaigongpai-codex-api-key>" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "<console-codex-model-name>",
-    "input": "Say hello from CyberPoet Codex",
+    "input": "Say hello from 开工派 Codex",
     "stream": false
   }'
 ```
@@ -116,7 +116,7 @@ curl https://ai.kaigongpai.com/v1/responses \
 
 ```bash
 curl https://ai.kaigongpai.com/v1/responses \
-  -H "Authorization: Bearer <your-cyberpoet-codex-api-key>" \
+  -H "Authorization: Bearer <your-kaigongpai-codex-api-key>" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "<console-codex-model-name>",
@@ -159,14 +159,14 @@ curl https://ai.kaigongpai.com/v1/responses \
 | ZCode 连接失败或返回接口不支持 | Provider 是否选成 Responses / `/responses` | 切到 Responses API compatible provider，不要走 Chat Completions 默认路径。 |
 | 请求地址 404 或路径异常 | Base URL 是否重复带 `/v1` | Base URL 填 `https://ai.kaigongpai.com/v1`；完整接口才是 `https://ai.kaigongpai.com/v1/responses`。 |
 | 模型不存在、无权限或路由不到渠道 | `model` 是否和控制台展示完全一致 | 从控制台复制可用 Codex 模型名，不要手写猜测模型名。 |
-| Codex CLI 没有走 CyberPoet provider | `~/.codex/config.toml` 是否设置 `model_provider = "cyberpoet-codex"` 和 `wire_api = "responses"` | provider 配置放用户级 `~/.codex/config.toml`，不要只写项目级 `.codex/config.toml`。 |
-| 鉴权失败 | 环境变量是否存在、API Key 是否完整 | 设置 `CYBERPOET_CODEX_API_KEY`，不要把 Key 写进仓库；必要时在控制台重新生成并轮换。 |
+| Codex CLI 没有走 开工派 provider | `~/.codex/config.toml` 是否设置 `model_provider = "kaigongpai-codex"` 和 `wire_api = "responses"` | provider 配置放用户级 `~/.codex/config.toml`，不要只写项目级 `.codex/config.toml`。 |
+| 鉴权失败 | 环境变量是否存在、API Key 是否完整 | 设置 `KAIGONGPAI_CODEX_API_KEY`，不要把 Key 写进仓库；必要时在控制台重新生成并轮换。 |
 | 流式解析报错 | 客户端是否支持 SSE | 支持 SSE 用 `stream=true`；不支持时改为 `stream=false`。 |
 | API Key 泄露风险 | 是否贴到公开渠道 | 立即删除公开内容，在控制台轮换 Key，并检查近期用量。 |
 
 ## 运营说明
 
-- 用户文案统一使用 `CyberPoet Codex`、`Codex Subscription Relay`、`Responses API`、`ZCode`、`Codex CLI`。
+- 用户文案统一使用 `开工派 Codex`、`Codex Subscription Relay`、`Responses API`、`ZCode`、`Codex CLI`。
 - 公开 Base URL 只写 `https://ai.kaigongpai.com/v1`。
 - 用户 API Key 只通过控制台或受控 secret 通道交付；示例中只使用占位符。
 - 后台渠道里的上游 Codex 账号、OAuth JSON、代理配置和权重属于运营私密配置，不进入 README、docs、截图、日志或公开页面。

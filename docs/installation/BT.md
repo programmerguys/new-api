@@ -1,9 +1,9 @@
 # 宝塔面板部署教程
 
-本文档提供使用宝塔面板 Docker 功能部署 New API / CyberPoet Codex 的图文教程。CyberPoet Codex 是基于 New API 的 Codex 订阅中转部署口径，面向 ZCode、Codex CLI 和 Responses API 兼容客户端；公网服务的用户侧 Base URL 统一写作 `https://ai.kaigongpai.com/v1`。
+本文档提供使用宝塔面板 Docker 功能部署 New API / 开工派 Codex 的图文教程。开工派 Codex 是基于 New API 的 Codex 订阅中转部署口径，面向 ZCode、Codex CLI 和 Responses API 兼容客户端；公网服务的用户侧 Base URL 统一写作 `https://ai.kaigongpai.com/v1`。
 
 > 📖 官方文档：[宝塔面板部署](https://docs.newapi.pro/zh/docs/installation/deployment-methods/bt-docker-installation)
-> 🧭 CyberPoet Codex 配置：[客户端配置与套餐说明](../cyberpoet-codex.md)
+> 🧭 开工派 Codex 配置：[客户端配置与套餐说明](../kaigongpai-codex.md)
 
 ***
 
@@ -33,7 +33,7 @@
 
 ***
 
-## 步骤三：安装 CyberPoet Codex / New API
+## 步骤三：安装 开工派 Codex / New API
 
 ### 方法一：使用宝塔应用商店（推荐）
 
@@ -49,7 +49,7 @@
 5. 点击 **确认** 开始安装
 6. 等待安装完成后，访问 `http://您的服务器IP:3000` 即可使用
 
-> CyberPoet Codex 对外运营时，应在反向代理、域名和 TLS 配置完成后，把客户端 Base URL 固定为 `https://ai.kaigongpai.com/v1`。不要把后台管理地址、上游 Codex 账号材料、OAuth token、cookie 或渠道 key 写入部署文档。
+> 开工派 Codex 对外运营时，应在反向代理、域名和 TLS 配置完成后，把客户端 Base URL 固定为 `https://ai.kaigongpai.com/v1`。不要把后台管理地址、上游 Codex 账号材料、OAuth token、cookie 或渠道 key 写入部署文档。
 
 ### 方法二：使用 Docker Compose
 
@@ -83,17 +83,17 @@ docker-compose up -d
 
 ## 配置说明
 
-### CyberPoet Codex 运营口径
+### 开工派 Codex 运营口径
 
 | 项目 | 建议 |
 | ---- | ---- |
-| 对外产品名 | CyberPoet Codex |
+| 对外产品名 | 开工派 Codex |
 | 对外 Base URL | `https://ai.kaigongpai.com/v1` |
 | 核心客户端 | ZCode、Codex CLI、Responses API 兼容客户端 |
 | 核心接口 | `/v1/responses` |
 | 稳定性说明 | 优先渠道、账号权重、健康检查、失败重试、耗尽回避 |
 
-宝塔只负责部署容器、持久化数据和反向代理。套餐、用户 API Key、Codex 渠道、账号权重、支付配置和用量监控应在 CyberPoet Codex 后台配置，敏感材料不得出现在 README、部署教程、截图、日志或 git 中。
+宝塔只负责部署容器、持久化数据和反向代理。套餐、用户 API Key、Codex 渠道、账号权重、支付配置和用量监控应在 开工派 Codex 后台配置，敏感材料不得出现在 README、部署教程、截图、日志或 git 中。
 
 ### 必要环境变量
 

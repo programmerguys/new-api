@@ -2,7 +2,7 @@
 
 ![new-api](/web/default/public/logo.png)
 
-# CyberPoet Codex / New API
+# 开工派 Codex / New API
 
 🍥 **Relais d'abonnement Codex stable et économique pour les outils de développement**
 
@@ -469,7 +469,7 @@ Si les politiques de votre organisation ne permettent pas l'utilisation de logic
 
 <div align="center">
 
-### 💖 Merci d'utiliser CyberPoet Codex / New API
+### 💖 Merci d'utiliser 开工派 Codex / New API
 
 Si ce projet vous est utile, bienvenue à nous donner une ⭐️ Étoile！
 

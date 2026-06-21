@@ -1,4 +1,4 @@
-# CyberPoet Codex 提交前审计
+# 开工派 Codex 提交前审计
 
 审计时间：2026-06-19 01:53 CST
 审计角色：并发 worker 5，提交前整理 / secret hygiene / 变更审计
@@ -16,8 +16,8 @@
 收口时观察到并发 worker 继续新增文件，正式提交前应以最新 `git status --short --untracked-files=all` 为准。新增项包括：
 
 - `docs/codex-api-smoke.md`
-- `docs/cyberpoet-payment-readiness.md`
-- `scripts/check_cyberpoet_payment_readiness.sh`
+- `docs/kaigongpai-payment-readiness.md`
+- `scripts/check_kaigongpai_payment_readiness.sh`
 - `scripts/codex_responses_smoke.mjs`
 - `scripts/codex_responses_smoke_test.mjs`
 - `web/classic/src/components/dashboard/StabilityOpsPanel.jsx`
@@ -35,7 +35,7 @@
 - `README.fr.md`
 - `README.ja.md`
 - `docs/installation/BT.md`
-- `docs/cyberpoet-codex.md`
+- `docs/kaigongpai-codex.md`
 - `web/default/index.html`
 - `web/classic/index.html`
 
@@ -63,7 +63,7 @@
 - `controller/topup_waffo.go`
 - `controller/topup_waffo_pancake.go`
 - `setting/console_setting/config.go`
-- `scripts/seed_cyberpoet_codex_plans.sql`
+- `scripts/seed_kaigongpai_codex_plans.sql`
 
 需复核：`controller/codex_payment_copy.go` 是未跟踪 Go 源码，文件名带 `copy`。如果是正式生产逻辑，建议在提交前由 owner 判断是否改成职责明确的正式命名；如果只是临时参考文件，不应提交。
 
@@ -93,8 +93,8 @@
 ### 验证文档 / 脚本
 
 - `docs/codex-api-smoke.md`
-- `docs/cyberpoet-payment-readiness.md`
-- `scripts/check_cyberpoet_payment_readiness.sh`
+- `docs/kaigongpai-payment-readiness.md`
+- `scripts/check_kaigongpai_payment_readiness.sh`
 - `scripts/codex_responses_smoke.mjs`
 - `scripts/codex_responses_smoke_test.mjs`
 
@@ -126,12 +126,12 @@
 
 ### 疑似但当前看起来可解释
 
-- `docs/cyberpoet-codex.md`：命中 API key、Authorization、Bearer、cookie 等词。抽查为文档示例和安全说明，未输出或确认任何密钥明文；提交前建议 owner 再做一次占位符检查。
+- `docs/kaigongpai-codex.md`：命中 API key、Authorization、Bearer、cookie 等词。抽查为文档示例和安全说明，未输出或确认任何密钥明文；提交前建议 owner 再做一次占位符检查。
 - `docs/codex-api-smoke.md`：命中 Authorization / API_KEY / Bearer 等词。抽查为 smoke 文档、无 key 负向验证说明和脱敏约束；提交前建议确认所有命令仍使用占位符或环境变量名。
-- `docs/cyberpoet-payment-readiness.md`：命中支付配置字段名。当前看起来是 readiness 说明，不是 secret 原文。
+- `docs/kaigongpai-payment-readiness.md`：命中支付配置字段名。当前看起来是 readiness 说明，不是 secret 原文。
 - `scripts/codex_responses_smoke.mjs`：命中 API key / Bearer / token 等词。抽查为参数读取和日志脱敏逻辑；提交前建议确认不会打印原始 header/key。
 - `scripts/codex_responses_smoke_test.mjs`：命中 Bearer / API key / JWT 样式字符串。抽查为脱敏测试夹具；建议确认夹具均为 fake 值。
-- `scripts/check_cyberpoet_payment_readiness.sh`：命中支付 key 字段名。抽查为只读检查配置项是否存在/为空，不应输出 secret 原文；提交前建议再确认脚本日志只输出状态。
+- `scripts/check_kaigongpai_payment_readiness.sh`：命中支付 key 字段名。抽查为只读检查配置项是否存在/为空，不应输出 secret 原文；提交前建议再确认脚本日志只输出状态。
 - `controller/topup_waffo.go`：命中 `apiKey` / `privateKey` 字段名。抽查为从配置读取字段并传给 SDK，未发现硬编码密钥值。
 - `web/classic/src/components/table/tokens/*`：路径命中 `tokens`，属于业务 token UI。
 - `web/default/src/components/profile-dropdown.tsx`、`web/default/src/features/profile/components/profile-header.tsx`：路径命中 `profile`，属于用户资料 UI。
@@ -139,7 +139,7 @@
 
 ## 推荐 commit 拆分
 
-1. 品牌定位与文档：README 多语言、安装文档、`docs/cyberpoet-codex.md`、HTML title/meta/footer 等。
+1. 品牌定位与文档：README 多语言、安装文档、`docs/kaigongpai-codex.md`、HTML title/meta/footer 等。
 2. Responses API 修复：Codex relay adaptor、stream-to-response 转换、路由常量、相关测试。
 3. 套餐与支付：subscription/topup controllers、console setting、plan seed SQL。
 4. 前端公开页：`web/default` home/pricing/rankings/dashboard/nav 等可见页面和文案。

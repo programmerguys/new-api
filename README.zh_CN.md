@@ -2,7 +2,7 @@
 
 ![new-api](/web/default/public/logo.png)
 
-# CyberPoet Codex / New API
+# 开工派 Codex / New API
 
 🍥 **高性价比、稳定的 Codex 订阅中转服务**
 
@@ -43,7 +43,7 @@
 </p>
 
 <p align="center">
-  <a href="#-cyberpoet-codex">CyberPoet Codex</a> •
+  <a href="#-kaigongpai-codex">开工派 Codex</a> •
   <a href="#-快速开始">快速开始</a> •
   <a href="#-主要特性">主要特性</a> •
   <a href="#-部署">部署</a> •
@@ -63,22 +63,22 @@
 
 ---
 
-## 🧭 CyberPoet Codex
+## 🧭 开工派 Codex
 
-CyberPoet Codex 是基于 New API 的 Codex 订阅中转服务，产品口径专注在 **ZCode、Codex CLI 和 OpenAI Responses API 兼容客户端**。它不是泛用模型供应商市场，核心目标是用更低月费获得稳定的 Codex 风格开发工作流。
+开工派 Codex 是基于 New API 的 Codex 订阅中转服务，产品口径专注在 **ZCode、Codex CLI 和 OpenAI Responses API 兼容客户端**。它不是泛用模型供应商市场，核心目标是用更低月费获得稳定的 Codex 风格开发工作流。
 
 | 项目 | 配置 |
 |------|------|
 | 产品定位 | Codex Subscription Relay，面向开发工具与 Responses API |
 | Base URL | `https://ai.kaigongpai.com/v1` |
 | Endpoint | `POST /v1/responses` |
-| 文档入口 | [CyberPoet Codex 配置指南](./docs/cyberpoet-codex.md) |
+| 文档入口 | [开工派 Codex 配置指南](./docs/kaigongpai-codex.md) |
 | 适配客户端 | ZCode、Codex CLI、Responses API 兼容客户端 |
 | 稳定性口径 | 优先渠道、账号权重、健康检查、耗尽回避、流式与非流式响应 |
 
 **3 步接入：** 购买 Codex relay 套餐，在控制台生成用户 API Key，然后把 ZCode 或 Codex CLI 用户级 `~/.codex/config.toml` 配到 `wire_api = "responses"`。支持 SSE 的客户端用 `stream=true`，普通 Responses API 或聚合响应场景用 `stream=false`。
 
-**上线套餐：** Starter `$19/月`、Standard `$49/月`、Pro `$99/月`、Team `$199/月`。额度以后台实际展示为准，默认文档口径见 [套餐与额度](./docs/cyberpoet-codex.md#套餐与额度) 和 [故障排查](./docs/cyberpoet-codex.md#故障排查)。
+**上线套餐：** Starter `$19/月`、Standard `$49/月`、Pro `$99/月`、Team `$199/月`。额度以后台实际展示为准，默认文档口径见 [套餐与额度](./docs/kaigongpai-codex.md#套餐与额度) 和 [故障排查](./docs/kaigongpai-codex.md#故障排查)。
 
 ---
 
@@ -192,7 +192,7 @@ docker run --name new-api -d --restart always \
 | 分类 | 链接 |
 |------|------|
 | 🚀 部署指南 | [安装文档](https://docs.newapi.pro/zh/docs/installation) |
-| 🧭 CyberPoet Codex | [客户端配置与套餐说明](./docs/cyberpoet-codex.md) |
+| 🧭 开工派 Codex | [客户端配置与套餐说明](./docs/kaigongpai-codex.md) |
 | ⚙️ 环境配置 | [环境变量](https://docs.newapi.pro/zh/docs/installation/config-maintenance/environment-variables) |
 | 📡 接口文档 | [API 文档](https://docs.newapi.pro/zh/docs/api) |
 | ❓ 常见问题 | [FAQ](https://docs.newapi.pro/zh/docs/support/faq) |
@@ -209,7 +209,7 @@ docker run --name new-api -d --restart always \
 | 特性 | 说明 |
 |------|------|
 | 🎨 全新 UI | 现代化的用户界面设计 |
-| 🧭 CyberPoet Codex | 面向 ZCode、Codex CLI、Responses API 的订阅中转产品口径 |
+| 🧭 开工派 Codex | 面向 ZCode、Codex CLI、Responses API 的订阅中转产品口径 |
 | 🌍 多语言 | 支持中文、英文、法语、日语 |
 | 🔄 数据兼容 | 完全兼容原版 One API 数据库 |
 | 📈 数据看板 | 可视化控制台与统计分析 |
@@ -234,7 +234,7 @@ docker run --name new-api -d --restart always \
 
 **API 格式支持：**
 - ⚡ [OpenAI Responses](https://docs.newapi.pro/zh/docs/api/ai-model/chat/openai/create-response)
-- ⚡ CyberPoet Codex Relay：聚焦 `/v1/responses`，支持 tool calls、流式与非流式聚合
+- ⚡ 开工派 Codex Relay：聚焦 `/v1/responses`，支持 tool calls、流式与非流式聚合
 - ⚡ [OpenAI Realtime API](https://docs.newapi.pro/zh/docs/api/ai-model/realtime/create-realtime-session)（含 Azure）
 - ⚡ [Claude Messages](https://docs.newapi.pro/zh/docs/api/ai-model/chat/create-message)
 - ⚡ [Google Gemini](https://doc.newapi.pro/api/google-gemini-chat)
@@ -285,7 +285,7 @@ docker run --name new-api -d --restart always \
 
 | 模型类型 | 说明 | 文档 |
 |---------|------|------|
-| 🧭 CyberPoet Codex | Codex 订阅中转，优先服务 ZCode / Codex CLI / Responses API | [配置指南](./docs/cyberpoet-codex.md) |
+| 🧭 开工派 Codex | Codex 订阅中转，优先服务 ZCode / Codex CLI / Responses API | [配置指南](./docs/kaigongpai-codex.md) |
 | 🤖 OpenAI-Compatible | OpenAI 兼容模型 | [文档](https://docs.newapi.pro/zh/docs/api/ai-model/chat/openai/createchatcompletion) |
 | 🤖 OpenAI Responses | OpenAI Responses 格式 | [文档](https://docs.newapi.pro/zh/docs/api/ai-model/chat/openai/createresponse) |
 | 🎨 Midjourney-Proxy | [Midjourney-Proxy(Plus)](https://github.com/novicezk/midjourney-proxy) | [文档](https://doc.newapi.pro/api/midjourney-proxy-image) |
@@ -493,7 +493,7 @@ docker run --name new-api -d --restart always \
 
 <div align="center">
 
-### 💖 感谢使用 CyberPoet Codex / New API
+### 💖 感谢使用 开工派 Codex / New API
 
 如果这个项目对你有帮助，欢迎给我们一个 ⭐️ Star！
 

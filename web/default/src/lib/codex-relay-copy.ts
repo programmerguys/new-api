@@ -18,14 +18,14 @@ For commercial licensing, please contact support@quantumnous.com
 */
 export const CODEX_RELAY_COPY = {
   metadata: {
-    htmlTitle: 'CyberPoet Codex Relay | New API',
-    metaTitle: 'CyberPoet Codex Relay | New API',
+    htmlTitle: '开工派 Codex Relay | New API',
+    metaTitle: '开工派 Codex Relay | New API',
     description:
-      'CyberPoet Codex is a focused Codex subscription relay for ZCode, Codex CLI, and Responses API clients, built on New API for low-cost stable access.',
+      '开工派 Codex provides focused Codex subscription relay access for ZCode, Codex CLI, and Responses API clients, built on New API for low-cost stable access.',
   },
   product: {
-    name: 'CyberPoet Codex',
-    relayName: 'CyberPoet Codex Relay',
+    name: '开工派 Codex',
+    relayName: '开工派 Codex Relay',
     docsUrl: 'https://ai.kaigongpai.com/about',
   },
   navigation: {
@@ -38,7 +38,7 @@ export const CODEX_RELAY_COPY = {
   publicPricing: {
     title: 'Codex Relay Catalog',
     enabledCount:
-      'CyberPoet Codex currently has {{count}} relay models enabled',
+      '开工派 Codex currently offers {{count}} relay models',
     description:
       'Compare Codex-compatible Responses API models, relay pricing, endpoint support, and routing groups for ZCode and Codex CLI.',
     searchPlaceholder: 'Search Codex model, provider, endpoint, or tag...',
