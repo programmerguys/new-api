@@ -22,6 +22,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, Flame, ShieldCheck, TrendingDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/auth-store'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { getCurrencyLabel, isCurrencyDisplayEnabled } from '@/lib/currency'
 import { formatNumber, formatQuota } from '@/lib/format'
 import { computeTimeRange } from '@/lib/time'
@@ -336,7 +337,7 @@ export function SummaryCards() {
           </div>
 
           <Button className='justify-between' render={<Link to='/wallet' />}>
-            <span>{t('Wallet')}</span>
+            <span>{t(CODEX_RELAY_COPY.navigation.wallet)}</span>
             <ArrowRight data-icon='inline-end' />
           </Button>
         </div>

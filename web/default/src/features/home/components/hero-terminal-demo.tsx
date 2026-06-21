@@ -71,92 +71,77 @@ const ACCENT_CLASSES: Record<
 
 const API_DEMOS: ApiDemoConfig[] = [
   {
-    id: 'gpt-chat',
-    label: 'Chat',
+    id: 'zcode',
+    label: 'ZCode',
     method: 'POST',
-    endpoint: '/v1/chat/completions',
-    headers: ['"Authorization: Bearer sk-••••"'],
+    endpoint: 'https://ai.kaigongpai.com/v1/responses',
+    headers: ['"Authorization: Bearer cp-••••"'],
     request: [
-      '"model": "your-model",',
-      '"messages": [',
-      '  { "role": "user", "content": "..." }',
+      '"model": "gpt-5.5",',
+      '"stream": false,',
+      '"input": [',
+      '  { "role": "user", "content": "plan this patch" }',
       ']',
     ],
     response: [
       '{',
-      '  "choices": [{ "message": { "content": <text> } }],',
+      '  "output_text": <text>,',
       '  "usage": { "total_tokens": <tokens> }',
       '}',
     ],
     responseHighlights: ['<text>', '<tokens>'],
-    tokens: 27,
-    latency: 142,
+    tokens: 1184,
+    latency: 410,
     accent: 'emerald',
   },
   {
-    id: 'responses',
-    label: 'Responses',
+    id: 'cli-stream',
+    label: 'CLI stream',
     method: 'POST',
     endpoint: '/v1/responses',
-    headers: ['"Authorization: Bearer sk-••••"'],
-    request: ['"model": "your-model",', '"input": "..."'],
+    headers: ['"Authorization: Bearer cp-••••"'],
+    request: [
+      '"model": "gpt-5.5",',
+      '"stream": true,',
+      '"input": [',
+      '  { "role": "user", "content": "run tests" }',
+      ']',
+    ],
     response: [
       '{',
-      '  "output": [{ "type": "output_text", "text": <text> }],',
+      '  "type": "response.output_text.delta",',
+      '  "delta": <text>,',
       '  "usage": { "total_tokens": <tokens> }',
       '}',
     ],
     responseHighlights: ['<text>', '<tokens>'],
-    tokens: 31,
-    latency: 168,
+    tokens: 3420,
+    latency: 285,
     accent: 'amber',
   },
   {
-    id: 'claude',
-    label: 'Claude',
+    id: 'webfetch',
+    label: 'WebFetch',
     method: 'POST',
-    endpoint: '/v1/messages',
-    headers: ['"x-api-key: sk-••••"', '"anthropic-version: 2023-06-01"'],
+    endpoint: '/v1/responses',
+    headers: ['"Authorization: Bearer cp-••••"'],
     request: [
-      '"model": "your-model",',
-      '"max_tokens": 1024,',
-      '"messages": [',
-      '  { "role": "user", "content": "..." }',
+      '"model": "gpt-5.5",',
+      '"tools": [{ "type": "web_fetch" }],',
+      '"input": [',
+      '  { "role": "user", "content": "research pricing" }',
       ']',
     ],
     response: [
       '{',
-      '  "content": [{ "type": "text", "text": <text> }],',
-      '  "usage": { "input_tokens": <in>, "output_tokens": <out> }',
-      '}',
-    ],
-    responseHighlights: ['<text>', '<in>', '<out>'],
-    tokens: 29,
-    latency: 156,
-    accent: 'blue',
-  },
-  {
-    id: 'gemini',
-    label: 'Gemini',
-    method: 'POST',
-    endpoint: '/v1beta/models/{model}:generateContent',
-    headers: ['"x-goog-api-key: sk-••••"'],
-    request: [
-      '"contents": [',
-      '  { "role": "user",',
-      '    "parts": [{ "text": "..." }] }',
-      ']',
-    ],
-    response: [
-      '{',
-      '  "candidates": [{ "content": { "parts": [{ "text": <text> }] } }],',
-      '  "usageMetadata": { "totalTokenCount": <tokens> }',
+      '  "output": [{ "type": "function_call" }, { "type": "output_text", "text": <text> }],',
+      '  "usage": { "total_tokens": <tokens> }',
       '}',
     ],
     responseHighlights: ['<text>', '<tokens>'],
-    tokens: 25,
-    latency: 93,
-    accent: 'violet',
+    tokens: 2896,
+    latency: 525,
+    accent: 'blue',
   },
 ]
 
@@ -307,7 +292,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
             </span>
           </div>
           <span className='text-foreground/30 font-mono text-[10px] tracking-wider uppercase'>
-            stream · sse
+            stream / non-stream
           </span>
         </div>
       </div>
@@ -447,10 +432,9 @@ function renderResponseLine(line: string, demo: ApiDemoConfig): ReactNode {
 
 function truncateResponse(demo: ApiDemoConfig): string {
   const map: Record<string, string> = {
-    'gpt-chat': 'Chat request routed.',
-    responses: 'Response workflow ready.',
-    claude: 'Claude message routed.',
-    gemini: 'Gemini request served.',
+    zcode: 'Non-stream response ready.',
+    'cli-stream': 'Streaming Codex output.',
+    webfetch: 'Pricing sources collected.',
   }
   return map[demo.id] ?? '...'
 }

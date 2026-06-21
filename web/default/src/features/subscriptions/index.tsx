@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { SectionPageLayout } from '@/components/layout'
 import { SubscriptionsDialogs } from './components/subscriptions-dialogs'
@@ -36,7 +37,7 @@ function SubscriptionsContent() {
     <>
       <SectionPageLayout fixedContent>
         <SectionPageLayout.Title>
-          {t('Subscription Management')}
+          {t(CODEX_RELAY_COPY.admin.subscriptionTitle)}
         </SectionPageLayout.Title>
         <SectionPageLayout.Actions>
           <div className='flex items-center gap-2'>

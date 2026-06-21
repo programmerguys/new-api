@@ -19,15 +19,16 @@ For commercial licensing, please contact support@quantumnous.com
 import {
   Zap,
   Shield,
-  Globe,
   Code,
   Gauge,
   DollarSign,
   Users,
   HeartHandshake,
+  Workflow,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { AnimateInView } from '@/components/animate-in-view'
+import { CODEX_FEATURES } from '../../codex-positioning'
 
 interface FeaturesProps {
   className?: string
@@ -36,159 +37,45 @@ interface FeaturesProps {
 export function Features(_props: FeaturesProps) {
   const { t } = useTranslation()
 
-  const features = [
-    {
-      id: 'fast',
-      num: '01',
-      title: t('Lightning Fast'),
-      desc: t(
-        'Optimized network architecture ensures millisecond response times'
-      ),
-      span: 'md:col-span-2',
-      icon: <Zap className='size-4 text-blue-400' />,
-      visual: (
-        <div className='mt-4 grid grid-cols-3 gap-2'>
-          {['OpenAI', 'Claude', 'Gemini', 'DeepSeek', 'Qwen', 'Llama'].map(
-            (name) => (
-              <div
-                key={name}
-                className='border-border/30 bg-muted/20 text-muted-foreground flex items-center justify-center rounded-lg border px-3 py-2 text-xs transition-colors duration-300 hover:border-blue-500/30 hover:bg-blue-500/5'
-              >
-                {name}
-              </div>
-            )
-          )}
-        </div>
-      ),
-    },
-    {
-      id: 'secure',
-      num: '02',
-      title: t('Secure & Reliable'),
-      desc: t(
-        'Enterprise-grade security with comprehensive permission management'
-      ),
-      span: 'md:col-span-1',
-      icon: <Shield className='size-4 text-emerald-400' />,
-      visual: (
-        <div className='mt-4 flex items-center justify-center'>
-          <div className='relative'>
-            <div className='flex size-16 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-500/5'>
-              <Shield
-                className='size-7 text-emerald-500/70'
-                strokeWidth={1.5}
-              />
-            </div>
-            <div className='absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-emerald-500'>
-              <svg
-                className='size-2.5 text-white'
-                fill='none'
-                viewBox='0 0 24 24'
-                stroke='currentColor'
-                strokeWidth={3}
-              >
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  d='m4.5 12.75 6 6 9-13.5'
-                />
-              </svg>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: 'global',
-      num: '03',
-      title: t('Global Coverage'),
-      desc: t('Multi-region deployment for stable global access'),
-      span: 'md:col-span-1',
-      icon: <Globe className='size-4 text-violet-400' />,
-      visual: (
-        <div className='mt-4 space-y-2'>
-          {[t('Load Balancing'), t('Rate Limiting'), t('Cost Tracking')].map(
-            (step, i) => (
-              <div key={step} className='flex items-center gap-2'>
-                <div
-                  className={`flex size-6 items-center justify-center rounded-full text-[10px] font-bold ${
-                    i === 1
-                      ? 'border border-blue-500/30 bg-blue-500/20 text-blue-500'
-                      : 'border-border/40 bg-muted text-muted-foreground border'
-                  }`}
-                >
-                  {i + 1}
-                </div>
-                <div className='bg-border/40 h-px flex-1' />
-                <span className='text-muted-foreground text-xs'>{step}</span>
-              </div>
-            )
-          )}
-        </div>
-      ),
-    },
-    {
-      id: 'developer',
-      num: '04',
-      title: t('Developer Friendly'),
-      desc: t('Compatible API routes for common AI application workflows'),
-      span: 'md:col-span-2',
-      icon: <Code className='size-4 text-amber-400' />,
-      visual: (
-        <div className='mt-4 flex items-center gap-3'>
-          <div className='flex -space-x-2'>
-            {['API', 'SDK', 'CLI', 'Docs'].map((n) => (
-              <div
-                key={n}
-                className='border-background from-muted to-muted/60 text-muted-foreground flex size-8 items-center justify-center rounded-full border-2 bg-gradient-to-br text-[9px] font-bold'
-              >
-                {n}
-              </div>
-            ))}
-          </div>
-          <div className='text-muted-foreground flex items-center gap-1.5 text-xs'>
-            <Code className='size-3.5 text-blue-500' />
-            {t('Multi-protocol Compatible')}
-          </div>
-        </div>
-      ),
-    },
-  ]
+  const primaryIconMap = {
+    DollarSign: <DollarSign className='size-4 text-emerald-400' />,
+    Shield: <Shield className='size-4 text-emerald-400' />,
+    Workflow: <Workflow className='size-4 text-sky-400' />,
+    Code: <Code className='size-4 text-amber-400' />,
+  } as const
 
-  const additionalFeatures = [
-    {
-      icon: <Gauge className='size-5' strokeWidth={1.5} />,
-      title: t('High Performance'),
-      desc: t('Support for high concurrency with automatic load balancing'),
-    },
-    {
-      icon: <DollarSign className='size-5' strokeWidth={1.5} />,
-      title: t('Transparent Billing'),
-      desc: t('Pay-as-you-go with real-time usage monitoring'),
-    },
-    {
-      icon: <Users className='size-5' strokeWidth={1.5} />,
-      title: t('Team Collaboration'),
-      desc: t('Multi-user management with flexible permission allocation'),
-    },
-    {
-      icon: <HeartHandshake className='size-5' strokeWidth={1.5} />,
-      title: t('Open Source'),
-      desc: t('Community driven, self-hosted, and extensible'),
-    },
-  ]
+  const secondaryIconMap = {
+    Gauge: <Gauge className='size-5' strokeWidth={1.5} />,
+    Zap: <Zap className='size-5' strokeWidth={1.5} />,
+    Users: <Users className='size-5' strokeWidth={1.5} />,
+    HeartHandshake: <HeartHandshake className='size-5' strokeWidth={1.5} />,
+  } as const
+
+  const features = CODEX_FEATURES.primary.map((feature) => ({
+    ...feature,
+    title: t(feature.title),
+    desc: t(feature.desc),
+    icon: primaryIconMap[feature.iconName],
+  }))
+
+  const additionalFeatures = CODEX_FEATURES.secondary.map((feature) => ({
+    ...feature,
+    title: t(feature.title),
+    desc: t(feature.desc),
+    icon: secondaryIconMap[feature.iconName],
+  }))
 
   return (
     <section className='relative z-10 px-6 py-24 md:py-32'>
       <div className='mx-auto max-w-6xl'>
         <AnimateInView className='mb-16 max-w-lg'>
           <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
-            {t('Core Features')}
+            {t('Codex Relay')}
           </p>
           <h2 className='text-2xl leading-tight font-bold tracking-tight md:text-3xl'>
-            {t('Built for developers,')}
+            {t('Focused on Codex,')}
             <br />
-            {t('designed for scale')}
+            {t('priced for daily use')}
           </h2>
         </AnimateInView>
 
@@ -210,7 +97,7 @@ export function Features(_props: FeaturesProps) {
               <p className='text-muted-foreground text-sm leading-relaxed'>
                 {f.desc}
               </p>
-              {f.visual}
+              <FeatureVisual feature={f} t={t} />
             </AnimateInView>
           ))}
         </div>
@@ -236,5 +123,101 @@ export function Features(_props: FeaturesProps) {
         </div>
       </div>
     </section>
+  )
+}
+
+function FeatureVisual(props: {
+  feature: {
+    id: string
+    visualItems: readonly string[]
+  }
+  t: (key: string) => string
+}) {
+  const { feature, t } = props
+
+  if (feature.id === 'stable') {
+    return (
+      <div className='mt-4 flex items-center justify-center'>
+        <div className='relative'>
+          <div className='flex size-16 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-500/5'>
+            <Shield
+              className='size-7 text-emerald-500/70'
+              strokeWidth={1.5}
+            />
+          </div>
+          <div className='absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-emerald-500'>
+            <svg
+              className='size-2.5 text-white'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+              strokeWidth={3}
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                d='m4.5 12.75 6 6 9-13.5'
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (feature.id === 'responses') {
+    return (
+      <div className='mt-4 space-y-2'>
+        {feature.visualItems.map((item, i) => (
+          <div key={item} className='flex items-center gap-2'>
+            <div
+              className={`flex size-6 items-center justify-center rounded-full text-[10px] font-bold ${
+                i === 1
+                  ? 'border border-sky-500/30 bg-sky-500/20 text-sky-500'
+                  : 'border-border/40 bg-muted text-muted-foreground border'
+              }`}
+            >
+              {i + 1}
+            </div>
+            <div className='bg-border/40 h-px flex-1' />
+            <span className='text-muted-foreground text-xs'>{t(item)}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  if (feature.id === 'developer') {
+    return (
+      <div className='mt-4 flex flex-wrap items-center gap-3'>
+        <div className='flex -space-x-2'>
+          {feature.visualItems.map((item) => (
+            <div
+              key={item}
+              className='border-background from-muted to-muted/60 text-muted-foreground flex size-9 items-center justify-center rounded-full border-2 bg-gradient-to-br text-[9px] font-bold'
+            >
+              {item.length > 8 ? item.slice(0, 3).toUpperCase() : item}
+            </div>
+          ))}
+        </div>
+        <div className='text-muted-foreground flex items-center gap-1.5 text-xs'>
+          <Code className='size-3.5 text-emerald-500' />
+          {t('Codex client compatible')}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className='mt-4 grid grid-cols-2 gap-2'>
+      {feature.visualItems.map((name) => (
+        <div
+          key={name}
+          className='border-border/30 bg-muted/20 text-muted-foreground flex items-center justify-center rounded-lg border px-3 py-2 text-xs transition-colors duration-300 hover:border-emerald-500/30 hover:bg-emerald-500/5'
+        >
+          {t(name)}
+        </div>
+      ))}
+    </div>
   )
 }

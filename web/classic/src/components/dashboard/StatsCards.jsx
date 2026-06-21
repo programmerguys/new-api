@@ -90,7 +90,7 @@ const StatsCards = ({
                         navigate('/console/topup');
                       }}
                     >
-                      {t('充值')}
+                      {t('订阅/充值')}
                     </Tag>
                   ) : (
                     (loading ||

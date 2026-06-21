@@ -211,7 +211,7 @@ const AddEditSubscriptionModal = ({
               </Tag>
             )}
             <Title heading={4} className='m-0'>
-              {isEdit ? t('更新套餐信息') : t('创建新的订阅套餐')}
+              {isEdit ? t('更新 Codex 套餐') : t('创建新的 Codex 订阅套餐')}
             </Title>
           </Space>
         }

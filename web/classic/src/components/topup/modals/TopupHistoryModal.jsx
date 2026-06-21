@@ -254,7 +254,7 @@ const TopupHistoryModal = ({ visible, onCancel, t }) => {
 
   return (
     <Modal
-      title={t('充值账单')}
+      title={t('Codex 账单')}
       visible={visible}
       onCancel={onCancel}
       footer={null}
@@ -290,7 +290,7 @@ const TopupHistoryModal = ({ visible, onCancel, t }) => {
             darkModeImage={
               <IllustrationNoResultDark style={{ width: 150, height: 150 }} />
             }
-            description={t('暂无充值记录')}
+            description={t('暂无 Codex 充值或订阅记录')}
             style={{ padding: 30 }}
           />
         }

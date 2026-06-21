@@ -42,7 +42,7 @@ const FaqPanel = ({
       title={
         <div className={FLEX_CENTER_GAP2}>
           <HelpCircle size={16} />
-          {t('常见问答')}
+          {t('Codex 接入问答')}
         </div>
       }
       bodyStyle={{ padding: 0 }}
@@ -75,8 +75,8 @@ const FaqPanel = ({
               darkModeImage={
                 <IllustrationConstructionDark style={ILLUSTRATION_SIZE} />
               }
-              title={t('暂无常见问答')}
-              description={t('请联系管理员在系统设置中配置常见问答')}
+              title={t('暂无 Codex 接入问答')}
+              description={t('请联系管理员配置 ZCode / Codex CLI 接入说明')}
             />
           </div>
         )}

@@ -190,7 +190,7 @@ const DeploymentsTable = (deploymentsData) => {
             darkModeImage={
               <IllustrationNoResultDark style={{ width: 150, height: 150 }} />
             }
-            description={t('搜索无结果')}
+            description={t('暂无匹配的 Codex 部署')}
             style={{ padding: 30 }}
           />
         }

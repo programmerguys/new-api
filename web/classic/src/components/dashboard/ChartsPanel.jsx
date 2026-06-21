@@ -46,7 +46,7 @@ const ChartsPanel = ({
         <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between w-full gap-3'>
           <div className={FLEX_CENTER_GAP2}>
             <PieChart size={16} />
-            {t('模型数据分析')}
+            {t('Codex 用量分析')}
           </div>
           <Tabs
             type='slash'

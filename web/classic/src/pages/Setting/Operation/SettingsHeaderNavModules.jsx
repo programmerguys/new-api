@@ -67,7 +67,7 @@ export default function SettingsHeaderNavModules(props) {
     };
   }
 
-  // 处理模型广场权限控制变更
+  // 处理 Codex 套餐入口权限控制变更
   function handlePricingAuthChange(checked) {
     const newModules = { ...headerNavModules };
     newModules.pricing = {
@@ -174,8 +174,8 @@ export default function SettingsHeaderNavModules(props) {
     },
     {
       key: 'pricing',
-      title: t('模型广场'),
-      description: t('模型定价，需要登录访问'),
+      title: t('Codex 套餐'),
+      description: t('公开 Codex relay 套餐和接入信息，可按需要求登录访问'),
       hasSubConfig: true, // 标识该模块有子配置
     },
     {
@@ -255,7 +255,7 @@ export default function SettingsHeaderNavModules(props) {
                   </div>
                 </div>
 
-                {/* 为模型广场添加权限控制子开关 */}
+                {/* 为 Codex 套餐添加权限控制子开关 */}
                 {module.key === 'pricing' &&
                   (module.key === 'pricing'
                     ? headerNavModules[module.key]?.enabled
@@ -295,7 +295,7 @@ export default function SettingsHeaderNavModules(props) {
                               display: 'block',
                             }}
                           >
-                            {t('开启后未登录用户无法访问模型广场')}
+                            {t('开启后未登录用户无法访问 Codex 套餐')}
                           </Text>
                         </div>
                         <div style={{ marginLeft: '16px' }}>

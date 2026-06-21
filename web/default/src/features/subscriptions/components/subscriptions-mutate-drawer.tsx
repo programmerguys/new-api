@@ -22,6 +22,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { CalendarClock, CreditCard, RefreshCw, Settings2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -254,14 +255,14 @@ export function SubscriptionsMutateDrawer({
       <SheetContent className={sideDrawerContentClassName('sm:max-w-[600px]')}>
         <SheetHeader className={sideDrawerHeaderClassName()}>
           <SheetTitle>
-            {isEdit ? t('Update plan info') : t('Create new subscription plan')}
+            {isEdit
+              ? t(CODEX_RELAY_COPY.admin.updatePlanTitle)
+              : t(CODEX_RELAY_COPY.admin.createPlanTitle)}
           </SheetTitle>
           <SheetDescription>
             {isEdit
-              ? t('Modify existing subscription plan configuration')
-              : t(
-                  'Fill in the following info to create a new subscription plan'
-                )}
+              ? t(CODEX_RELAY_COPY.admin.updatePlanDescription)
+              : t(CODEX_RELAY_COPY.admin.createPlanDescription)}
           </SheetDescription>
         </SheetHeader>
         <Form {...form}>
@@ -282,9 +283,16 @@ export function SubscriptionsMutateDrawer({
                 name='title'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('Plan Title')}</FormLabel>
+                    <FormLabel>
+                      {t(CODEX_RELAY_COPY.admin.planTitleLabel)}
+                    </FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder={t('e.g. Basic Plan')} />
+                      <Input
+                        {...field}
+                        placeholder={t(
+                          CODEX_RELAY_COPY.admin.planTitlePlaceholder
+                        )}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -296,11 +304,15 @@ export function SubscriptionsMutateDrawer({
                 name='subtitle'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('Plan Subtitle')}</FormLabel>
+                    <FormLabel>
+                      {t(CODEX_RELAY_COPY.admin.planSubtitleLabel)}
+                    </FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder={t('e.g. Suitable for light usage')}
+                        placeholder={t(
+                          CODEX_RELAY_COPY.admin.planSubtitlePlaceholder
+                        )}
                       />
                     </FormControl>
                     <FormMessage />
@@ -314,7 +326,9 @@ export function SubscriptionsMutateDrawer({
                   name='price_amount'
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('Actual Amount')}</FormLabel>
+                      <FormLabel>
+                        {t(CODEX_RELAY_COPY.admin.planPriceLabel)}
+                      </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
@@ -336,7 +350,9 @@ export function SubscriptionsMutateDrawer({
                   name='total_amount'
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('Received amount')}</FormLabel>
+                      <FormLabel>
+                        {t(CODEX_RELAY_COPY.admin.relayQuotaLabel)}
+                      </FormLabel>
                       <FormControl>
                         <Input
                           {...field}

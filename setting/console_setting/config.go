@@ -13,12 +13,51 @@ type ConsoleSetting struct {
 	FAQEnabled           bool   `json:"faq_enabled"`           // 是否启用常见问答面板
 }
 
+const defaultApiInfo = `[
+  {
+    "url": "https://ai.kaigongpai.com/v1",
+    "route": "Codex subscription relay",
+    "description": "Stable, cost-effective Codex access for ZCode and Codex CLI clients.",
+    "color": "cyan"
+  },
+  {
+    "url": "https://ai.kaigongpai.com/v1/responses",
+    "route": "Responses API",
+    "description": "Primary endpoint for Codex-compatible Responses API agent sessions.",
+    "color": "blue"
+  }
+]`
+
+const defaultAnnouncements = `[
+  {
+    "content": "CyberPoet Codex is focused on stable Codex subscription relay for ZCode, Codex CLI, and Responses API clients.",
+    "publishDate": "2026-06-19T00:00:00Z",
+    "type": "success",
+    "extra": "Use subscription plans for predictable monthly capacity."
+  }
+]`
+
+const defaultFAQ = `[
+  {
+    "question": "CyberPoet Codex 适合什么客户端？",
+    "answer": "优先面向 ZCode、Codex CLI 以及直接调用 Responses API 的 Agent 工作流，目标是稳定、低延迟和高性价比。"
+  },
+  {
+    "question": "套餐额度如何理解？",
+    "answer": "套餐额度用于 Codex 订阅中转请求，适合固定月度预算和持续开发场景；高频团队可选择更高档位获得更充足的月度容量。"
+  },
+  {
+    "question": "是否支持非 Codex 模型？",
+    "answer": "当前默认定位是 CyberPoet Codex，主线是 Codex 订阅中转、Responses API 和开发工具接入；其它模型以管理员开放的渠道和价格为准。"
+  }
+]`
+
 // 默认配置
 var defaultConsoleSetting = ConsoleSetting{
-	ApiInfo:              "",
+	ApiInfo:              defaultApiInfo,
 	UptimeKumaGroups:     "",
-	Announcements:        "",
-	FAQ:                  "",
+	Announcements:        defaultAnnouncements,
+	FAQ:                  defaultFAQ,
 	ApiInfoEnabled:       true,
 	UptimeKumaEnabled:    true,
 	AnnouncementsEnabled: true,

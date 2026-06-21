@@ -20,6 +20,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -192,7 +193,7 @@ export function UserSubscriptionsDialog(props: Props) {
       <Sheet open={props.open} onOpenChange={props.onOpenChange}>
         <SheetContent className={sideDrawerContentClassName('sm:max-w-2xl')}>
           <SheetHeader className={sideDrawerHeaderClassName()}>
-            <SheetTitle>{t('User Subscription Management')}</SheetTitle>
+            <SheetTitle>{t(CODEX_RELAY_COPY.admin.userPlanTitle)}</SheetTitle>
             <SheetDescription>
               {props.user?.username || '-'} (ID: {props.user?.id || '-'})
             </SheetDescription>
@@ -216,7 +217,11 @@ export function UserSubscriptionsDialog(props: Props) {
                 onValueChange={(v) => v !== null && setSelectedPlanId(v)}
               >
                 <SelectTrigger className='flex-1'>
-                  <SelectValue placeholder={t('Select subscription plan')} />
+                  <SelectValue
+                    placeholder={t(
+                      CODEX_RELAY_COPY.admin.selectPlanPlaceholder
+                    )}
+                  />
                 </SelectTrigger>
                 <SelectContent alignItemWithTrigger={false}>
                   <SelectGroup>
@@ -234,7 +239,7 @@ export function UserSubscriptionsDialog(props: Props) {
                 disabled={creating || !selectedPlanId}
               >
                 <Plus className='mr-1 h-4 w-4' />
-                {t('Add subscription')}
+                {t(CODEX_RELAY_COPY.admin.addPlanButton)}
               </Button>
             </div>
 
@@ -253,7 +258,7 @@ export function UserSubscriptionsDialog(props: Props) {
                 },
                 {
                   id: 'plan',
-                  header: t('Plan'),
+                  header: t(CODEX_RELAY_COPY.admin.planColumn),
                   cell: (record) => {
                     const sub = record.subscription
 
@@ -296,7 +301,7 @@ export function UserSubscriptionsDialog(props: Props) {
                 },
                 {
                   id: 'quota',
-                  header: t('Total Quota'),
+                  header: t(CODEX_RELAY_COPY.admin.relayQuotaLabel),
                   cell: (record) => {
                     const sub = record.subscription
                     const total = Number(sub.amount_total || 0)

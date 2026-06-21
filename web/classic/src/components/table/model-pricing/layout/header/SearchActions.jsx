@@ -69,7 +69,7 @@ const SearchActions = memo(
         <div className='flex-1'>
           <Input
             prefix={<IconSearch />}
-            placeholder={t('模糊搜索模型名称')}
+            placeholder={t('搜索 Codex / Responses 模型')}
             value={searchValue}
             onCompositionStart={handleCompositionStart}
             onCompositionEnd={handleCompositionEnd}
@@ -96,7 +96,9 @@ const SearchActions = memo(
             {/* 充值价格显示开关 */}
             {supportsCurrencyDisplay && (
               <div className='flex items-center gap-2'>
-                <span className='text-sm text-gray-600'>{t('充值价格显示')}</span>
+                <span className='text-sm text-gray-600'>
+                  {t('显示折后价格')}
+                </span>
                 <Switch
                   checked={showWithRecharge}
                   onChange={setShowWithRecharge}
@@ -129,7 +131,7 @@ const SearchActions = memo(
               type={viewMode === 'table' ? 'primary' : 'tertiary'}
               onClick={handleViewModeToggle}
             >
-              {t('表格视图')}
+              {viewMode === 'table' ? t('表格视图') : t('卡片视图')}
             </Button>
 
             {/* Token单位切换按钮 */}

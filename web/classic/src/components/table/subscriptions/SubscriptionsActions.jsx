@@ -30,7 +30,7 @@ const SubscriptionsActions = ({ openCreate, t, disabled = false }) => {
         size='small'
         disabled={disabled}
       >
-        {t('新建套餐')}
+        {t('新建 Codex 套餐')}
       </Button>
     </div>
   );

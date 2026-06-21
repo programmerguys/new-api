@@ -305,7 +305,7 @@ const SubscriptionPlansCard = ({
           <Card className='!rounded-xl w-full' bodyStyle={{ padding: '12px' }}>
             <div className='flex items-center justify-between mb-2 gap-3'>
               <div className='flex items-center gap-2 flex-1 min-w-0'>
-                <Text strong>{t('我的订阅')}</Text>
+                <Text strong>{t('我的 Codex 订阅')}</Text>
                 {hasActiveSubscription ? (
                   <Tag
                     color='white'
@@ -479,7 +479,7 @@ const SubscriptionPlansCard = ({
               </>
             ) : (
               <div className='text-xs text-gray-500'>
-                {t('购买套餐后即可享受模型权益')}
+                {t('购买套餐后即可用于 ZCode、Codex CLI 和 Responses API')}
               </div>
             )}
           </Card>
@@ -550,7 +550,7 @@ const SubscriptionPlansCard = ({
                           ellipsis={{ rows: 1, showTooltip: true }}
                           style={{ margin: 0 }}
                         >
-                          {plan?.title || t('订阅套餐')}
+                          {plan?.title || t('Codex 订阅套餐')}
                         </Typography.Title>
                         {plan?.subtitle && (
                           <Text
@@ -625,7 +625,7 @@ const SubscriptionPlansCard = ({
                                 if (!reached) openBuy(p);
                               }}
                             >
-                              {reached ? t('已达上限') : t('立即订阅')}
+                              {reached ? t('已达上限') : t('订阅 Codex')}
                             </Button>
                           );
                           return reached ? (
@@ -644,7 +644,7 @@ const SubscriptionPlansCard = ({
             </div>
           ) : (
             <div className='text-center text-gray-400 text-sm py-4'>
-              {t('暂无可购买套餐')}
+              {t('暂无可购买的 Codex 订阅')}
             </div>
           )}
         </Space>

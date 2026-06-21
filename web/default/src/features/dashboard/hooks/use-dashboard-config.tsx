@@ -28,6 +28,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { safeDivide } from '@/features/dashboard/lib'
 
 interface StatCardConfig {
@@ -51,8 +52,8 @@ export function useModelStatCardsConfig(): StatCardConfig[] {
     },
     {
       key: 'quota',
-      title: t('Total Quota'),
-      description: t('Statistical quota'),
+      title: t(CODEX_RELAY_COPY.wallet.usageLabel),
+      description: t(CODEX_RELAY_COPY.wallet.usageDescription),
       icon: Coins,
       getValue: (stat) => stat?.quota ?? 0,
     },

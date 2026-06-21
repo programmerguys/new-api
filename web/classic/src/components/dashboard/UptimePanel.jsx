@@ -54,7 +54,7 @@ const UptimePanel = ({
         <div className='flex items-center justify-between w-full gap-2'>
           <div className='flex items-center gap-2'>
             <Gauge size={16} />
-            {t('服务可用性')}
+            {t('Codex Relay 可用性')}
           </div>
           <Button
             icon={<RefreshCw size={14} />}
@@ -121,8 +121,8 @@ const UptimePanel = ({
                 darkModeImage={
                   <IllustrationConstructionDark style={ILLUSTRATION_SIZE} />
                 }
-                title={t('暂无监控数据')}
-                description={t('请联系管理员在系统设置中配置Uptime')}
+                title={t('暂无 Codex Relay 监控')}
+                description={t('请联系管理员配置 Codex relay 可用性监控')}
               />
             </div>
           )}

@@ -26,7 +26,13 @@ import { StatusContext } from '../../context/Status';
 const FooterBar = () => {
   const { t } = useTranslation();
   const [footer, setFooter] = useState(getFooterHTML());
-  const systemName = getSystemName();
+  const storedSystemName = getSystemName();
+  const systemName =
+    !storedSystemName ||
+    storedSystemName === 'New API' ||
+    storedSystemName === 'undefined'
+      ? 'CyberPoet Codex'
+      : storedSystemName;
   const logo = getLogo();
   const [statusState] = useContext(StatusContext);
   const isDemoSiteMode = statusState?.status?.demo_site_enabled || false;
@@ -191,13 +197,13 @@ const FooterBar = () => {
         <div className='flex flex-col md:flex-row items-center justify-between w-full max-w-[1110px] gap-6'>
           <div className='flex flex-wrap items-center gap-2'>
             <Typography.Text className='text-sm !text-semi-color-text-1'>
-              © {currentYear} {systemName}. {t('版权所有')}
+              © {currentYear} {systemName}. {t('Codex 订阅中转服务')}
             </Typography.Text>
           </div>
 
           <div className='text-sm'>
             <span className='!text-semi-color-text-1'>
-              {t('设计与开发由')}{' '}
+              {t('基于 AGPL v3.0 开源项目')}{' '}
             </span>
             <a
               href='https://github.com/QuantumNous/new-api'
@@ -229,7 +235,7 @@ const FooterBar = () => {
             ></div>
             <div className='text-sm flex-shrink-0'>
               <span className='!text-semi-color-text-1'>
-                {t('设计与开发由')}{' '}
+                {t('基于 AGPL v3.0 开源项目')}{' '}
               </span>
               <a
                 href='https://github.com/QuantumNous/new-api'

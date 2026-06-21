@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { Button } from '@/components/ui/button'
 import { useSubscriptions } from './subscriptions-provider'
 
@@ -32,7 +33,7 @@ export function SubscriptionsPrimaryButtons() {
         disabled={!complianceConfirmed}
       >
         <Plus className='h-4 w-4' />
-        {t('Create Plan')}
+        {t(CODEX_RELAY_COPY.admin.createPlanButton)}
       </Button>
     </div>
   )

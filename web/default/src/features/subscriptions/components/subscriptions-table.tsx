@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { DataTablePage, useDataTable } from '@/components/data-table'
 import { getAdminPlans } from '../api'
 import { useSubscriptionsColumns } from './subscriptions-columns'
@@ -52,10 +53,8 @@ export function SubscriptionsTable() {
       table={table}
       columns={columns}
       isLoading={isLoading}
-      emptyTitle={t('No subscription plans yet')}
-      emptyDescription={t(
-        'Click "Create Plan" to create your first subscription plan'
-      )}
+      emptyTitle={t(CODEX_RELAY_COPY.admin.noPlansYet)}
+      emptyDescription={t(CODEX_RELAY_COPY.admin.createFirstPlan)}
       skeletonKeyPrefix='subscriptions-skeleton'
       applyHeaderSize
     />

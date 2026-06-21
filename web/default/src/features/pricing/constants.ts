@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { type TFunction } from 'i18next'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import type { TokenUnit } from './types'
 
 // ----------------------------------------------------------------------------
@@ -57,7 +58,7 @@ export function getQuotaTypeLabels(
   t: TFunction
 ): Record<QuotaTypeOption, string> {
   return {
-    [QUOTA_TYPES.ALL]: t('All Models'),
+    [QUOTA_TYPES.ALL]: t(CODEX_RELAY_COPY.publicPricing.allModels),
     [QUOTA_TYPES.TOKEN]: t('Token-based'),
     [QUOTA_TYPES.REQUEST]: t('Per Request'),
   }

@@ -169,7 +169,7 @@ export function ModelsSection(props: ModelsSectionProps) {
         <div className='min-w-0 flex-1'>
           <h2 className='text-foreground inline-flex items-center gap-2 text-base font-semibold'>
             <BarChart3 className='text-primary size-4' />
-            {t('Top Models')}
+            {t('Relay Usage')}
           </h2>
           <p className='text-muted-foreground mt-1 text-sm'>
             {t(PERIOD_DESCRIPTIONS[props.period])}
@@ -210,10 +210,10 @@ export function ModelsSection(props: ModelsSectionProps) {
         <header className='px-5 pt-4 pb-2'>
           <h3 className='text-foreground inline-flex items-center gap-2 text-sm font-semibold'>
             <Trophy className='size-3.5 text-amber-500' />
-            {t('LLM Leaderboard')}
+            {t('Codex Model Signals')}
           </h3>
           <p className='text-muted-foreground/80 mt-0.5 text-xs'>
-            {t('Compare the most popular models on the platform')}
+            {t('Compare Codex relay demand across enabled models')}
           </p>
         </header>
         {props.rows.length === 0 ? (

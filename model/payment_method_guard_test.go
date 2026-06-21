@@ -80,6 +80,22 @@ func countUserSubscriptionsForPaymentGuardTest(t *testing.T, userID int) int64 {
 	return count
 }
 
+func insertUserSubscriptionForPaymentGuardTest(t *testing.T, userID int, planID int) {
+	t.Helper()
+	now := time.Now().Unix()
+	sub := &UserSubscription{
+		UserId:      userID,
+		PlanId:      planID,
+		AmountTotal: 1000,
+		AmountUsed:  0,
+		StartTime:   now,
+		EndTime:     now + int64(24*time.Hour/time.Second),
+		Status:      "active",
+		Source:      "order",
+	}
+	require.NoError(t, DB.Create(sub).Error)
+}
+
 func getUserQuotaForPaymentGuardTest(t *testing.T, userID int) int {
 	t.Helper()
 	var user User
@@ -156,6 +172,63 @@ func TestCompleteSubscriptionOrder_RejectsMismatchedPaymentProvider(t *testing.T
 
 	topUp := GetTopUpByTradeNo("sub-guard-order")
 	assert.Nil(t, topUp)
+}
+
+func TestCompleteSubscriptionOrder_CompletesPaidOrderWhenPurchaseLimitWasReachedAfterCheckout(t *testing.T) {
+	truncateTables(t)
+
+	insertUserForPaymentGuardTest(t, 203, 0)
+	plan := insertSubscriptionPlanForPaymentGuardTest(t, 302)
+	plan.MaxPurchasePerUser = 1
+	require.NoError(t, DB.Save(plan).Error)
+	InvalidateSubscriptionPlanCache(plan.Id)
+	insertUserSubscriptionForPaymentGuardTest(t, 203, plan.Id)
+	insertSubscriptionOrderForPaymentGuardTest(t, "sub-paid-after-limit", 203, plan.Id, PaymentProviderStripe)
+
+	err := CompleteSubscriptionOrder("sub-paid-after-limit", `{"provider":"stripe"}`, PaymentProviderStripe, "")
+	require.NoError(t, err)
+
+	order := GetSubscriptionOrderByTradeNo("sub-paid-after-limit")
+	require.NotNil(t, order)
+	assert.Equal(t, common.TopUpStatusSuccess, order.Status)
+	assert.Equal(t, int64(2), countUserSubscriptionsForPaymentGuardTest(t, 203))
+
+	topUp := GetTopUpByTradeNo("sub-paid-after-limit")
+	require.NotNil(t, topUp)
+	assert.Equal(t, common.TopUpStatusSuccess, topUp.Status)
+}
+
+func TestCompleteSubscriptionOrder_IsIdempotentForDuplicateProviderCallbacks(t *testing.T) {
+	truncateTables(t)
+
+	insertUserForPaymentGuardTest(t, 205, 0)
+	plan := insertSubscriptionPlanForPaymentGuardTest(t, 304)
+	insertSubscriptionOrderForPaymentGuardTest(t, "sub-duplicate-callback", 205, plan.Id, PaymentProviderStripe)
+
+	require.NoError(t, CompleteSubscriptionOrder("sub-duplicate-callback", `{"event":"first"}`, PaymentProviderStripe, ""))
+	require.NoError(t, CompleteSubscriptionOrder("sub-duplicate-callback", `{"event":"duplicate"}`, PaymentProviderStripe, ""))
+
+	order := GetSubscriptionOrderByTradeNo("sub-duplicate-callback")
+	require.NotNil(t, order)
+	assert.Equal(t, common.TopUpStatusSuccess, order.Status)
+	assert.Equal(t, `{"event":"first"}`, order.ProviderPayload)
+	assert.Equal(t, int64(1), countUserSubscriptionsForPaymentGuardTest(t, 205))
+
+	var topUpCount int64
+	require.NoError(t, DB.Model(&TopUp{}).Where("trade_no = ?", "sub-duplicate-callback").Count(&topUpCount).Error)
+	assert.Equal(t, int64(1), topUpCount)
+}
+
+func TestCountUserSubscriptionClaimsByPlan_IncludesPendingOrders(t *testing.T) {
+	truncateTables(t)
+
+	insertUserForPaymentGuardTest(t, 204, 0)
+	plan := insertSubscriptionPlanForPaymentGuardTest(t, 303)
+	insertSubscriptionOrderForPaymentGuardTest(t, "sub-pending-claim", 204, plan.Id, PaymentProviderStripe)
+
+	count, err := CountUserSubscriptionClaimsByPlan(204, plan.Id)
+	require.NoError(t, err)
+	assert.Equal(t, int64(1), count)
 }
 
 func TestExpireSubscriptionOrder_RejectsMismatchedPaymentProvider(t *testing.T) {

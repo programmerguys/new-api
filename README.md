@@ -2,9 +2,9 @@
 
 ![new-api](/web/default/public/logo.png)
 
-# New API
+# CyberPoet Codex / New API
 
-🍥 **Next-Generation LLM Gateway and AI Asset Management System**
+🍥 **Cost-effective, stable Codex subscription relay for developer tools**
 
 <p align="center">
   <a href="./README.zh_CN.md">简体中文</a> |
@@ -43,6 +43,7 @@
 </p>
 
 <p align="center">
+  <a href="#-cyberpoet-codex">CyberPoet Codex</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#-key-features">Key Features</a> •
   <a href="#-deployment">Deployment</a> •
@@ -59,6 +60,25 @@
 > - Users must lawfully obtain upstream API keys, accounts, model services, and interface permissions, and must comply with upstream terms of service and applicable laws and regulations.
 > - Users should ensure their use complies with upstream terms of service and applicable laws and regulations.
 > - When providing generative AI services to the public, users should comply with applicable regulatory requirements and fulfill all filing, licensing, content safety, real-name verification, log retention, tax, and upstream authorization obligations required by their jurisdiction.
+
+---
+
+## 🧭 CyberPoet Codex
+
+CyberPoet Codex is a Codex subscription relay built on New API. The product focus is narrow: **ZCode, Codex CLI, and OpenAI Responses API compatible clients**. It is not positioned as a generic model-provider marketplace; the goal is lower-cost monthly access with stable Codex-style developer workflows.
+
+| Item | Value |
+|------|-------|
+| Positioning | Codex Subscription Relay for developer tools and Responses API |
+| Base URL | `https://ai.kaigongpai.com/v1` |
+| Endpoint | `POST /v1/responses` |
+| Docs | [CyberPoet Codex configuration guide](./docs/cyberpoet-codex.md) |
+| Client targets | ZCode, Codex CLI, Responses API compatible clients |
+| Stability posture | Priority channels, account weights, health checks, exhausted-account avoidance, stream and non-stream responses |
+
+**3-step setup:** buy a Codex relay plan, generate a user API key in the console, then configure ZCode or user-level `~/.codex/config.toml` for Codex CLI with `wire_api = "responses"`. Use `stream=true` for SSE-capable clients and `stream=false` for ordinary aggregated Responses API calls.
+
+**Launch plans:** Starter `$19/month`, Standard `$49/month`, Pro `$99/month`, Team `$199/month`. The admin console remains the source of truth for live quota and availability; see [plans and quota](./docs/cyberpoet-codex.md#套餐与额度) and [troubleshooting](./docs/cyberpoet-codex.md#故障排查).
 
 ---
 
@@ -172,6 +192,7 @@ docker run --name new-api -d --restart always \
 | Category | Link |
 |------|------|
 | 🚀 Deployment Guide | [Installation Documentation](https://docs.newapi.pro/en/docs/installation) |
+| 🧭 CyberPoet Codex | [Client configuration and launch plans](./docs/cyberpoet-codex.md) |
 | ⚙️ Environment Configuration | [Environment Variables](https://docs.newapi.pro/en/docs/installation/config-maintenance/environment-variables) |
 | 📡 API Documentation | [API Documentation](https://docs.newapi.pro/en/docs/api) |
 | ❓ FAQ | [FAQ](https://docs.newapi.pro/en/docs/support/faq) |
@@ -188,6 +209,7 @@ docker run --name new-api -d --restart always \
 | Feature | Description |
 |------|------|
 | 🎨 New UI | Modern user interface design |
+| 🧭 CyberPoet Codex | Subscription relay positioning for ZCode, Codex CLI, and Responses API |
 | 🌍 Multi-language | Supports Simplified Chinese, Traditional Chinese, English, French, Japanese |
 | 🔄 Data Compatibility | Fully compatible with the original One API database |
 | 📈 Data Dashboard | Visual console and statistical analysis |
@@ -212,6 +234,7 @@ docker run --name new-api -d --restart always \
 
 **API Format Support:**
 - ⚡ [OpenAI Responses](https://docs.newapi.pro/en/docs/api/ai-model/chat/openai/create-response)
+- ⚡ CyberPoet Codex Relay: focused on `/v1/responses`, tool calls, stream mode, and non-stream aggregation
 - ⚡ [OpenAI Realtime API](https://docs.newapi.pro/en/docs/api/ai-model/realtime/create-realtime-session) (including Azure)
 - ⚡ [Claude Messages](https://docs.newapi.pro/en/docs/api/ai-model/chat/create-message)
 - ⚡ [Google Gemini](https://doc.newapi.pro/en/api/google-gemini-chat)
@@ -262,6 +285,7 @@ docker run --name new-api -d --restart always \
 
 | Model Type | Description | Documentation |
 |---------|------|------|
+| 🧭 CyberPoet Codex | Codex subscription relay for ZCode / Codex CLI / Responses API | [Configuration guide](./docs/cyberpoet-codex.md) |
 | 🤖 OpenAI-Compatible | OpenAI compatible models | [Documentation](https://docs.newapi.pro/en/docs/api/ai-model/chat/openai/createchatcompletion) |
 | 🤖 OpenAI Responses | OpenAI Responses format | [Documentation](https://docs.newapi.pro/en/docs/api/ai-model/chat/openai/createresponse) |
 | 🎨 Midjourney-Proxy | [Midjourney-Proxy(Plus)](https://github.com/novicezk/midjourney-proxy) | [Documentation](https://doc.newapi.pro/api/midjourney-proxy-image) |
@@ -478,7 +502,7 @@ If your organization's policies do not permit the use of AGPLv3-licensed softwar
 
 <div align="center">
 
-### 💖 Thank you for using New API
+### 💖 Thank you for using CyberPoet Codex / New API
 
 If this project is helpful to you, welcome to give us a ⭐️ Star！
 

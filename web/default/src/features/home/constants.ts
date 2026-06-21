@@ -27,102 +27,104 @@ export const MAIN_BASE_CLASSES = 'bg-background text-foreground w-full'
 
 // Hero section - AI Applications (Left side)
 export const AI_APPLICATIONS = [
-  'LobeHub.Color',
-  'Dify.Color',
-  'OpenWebUI',
-  'Cline',
+  'ZCode',
+  'Codex CLI',
+  'Responses API',
+  'WebFetch',
 ] as const
 
 // Hero section - AI Models (Right side)
 export const AI_MODELS = [
-  'Qwen.Color',
-  'DeepSeek.Color',
-  'Doubao.Color',
-  'OpenAI',
-  'Claude.Color',
-  'Gemini.Color',
+  'gpt-5.5',
+  'Responses',
+  'Stream',
+  'Non-stream',
+  'Tools',
+  'Routing',
 ] as const
 
 // Hero section - Gateway Features
 export const GATEWAY_FEATURES = [
-  'Cost Tracking',
-  'Model Access',
-  'Guardrails',
-  'Observability',
-  'Budgets',
-  'Load Balancing',
-  'Rate Limiting',
-  'Token Mgmt',
-  'Prompt Caching',
-  'Pass-Through',
+  'Codex Relay',
+  'Low-cost Plans',
+  'Stable Routing',
+  'Usage Visibility',
+  'ZCode Ready',
+  'Codex CLI',
+  'Tool Calls',
+  'Stream Mode',
+  'Non-stream Mode',
+  'Priority Accounts',
 ] as const
 
 // Stats section - Default statistics
 export const DEFAULT_STATS = [
   {
-    value: '50',
+    value: '19',
     suffix: '+',
-    description: 'upstream services integrated',
+    description: 'monthly starter price',
   },
   {
-    value: '100',
-    suffix: '+',
-    description: 'model billing support',
+    value: '2',
+    suffix: '',
+    description: 'Codex accounts routed',
   },
   {
-    value: '50',
-    suffix: '+',
-    description: 'compatible API routes',
+    value: '24',
+    suffix: '/7',
+    description: 'availability target',
   },
   {
-    value: '10',
-    suffix: '+',
-    description: 'scheduling controls',
+    value: '2',
+    suffix: '',
+    description: 'stream modes supported',
   },
 ] as const
 
 // Features section - Default features
 export const DEFAULT_FEATURES = [
   {
-    title: 'Lightning Fast',
+    title: 'Low-cost monthly access',
     description:
-      'Optimized network architecture ensures millisecond response times',
-    iconName: 'Zap',
-  },
-  {
-    title: 'Secure & Reliable',
-    description:
-      'Enterprise-grade security with comprehensive permission management',
-    iconName: 'Shield',
-  },
-  {
-    title: 'Global Coverage',
-    description: 'Multi-region deployment for stable global access',
-    iconName: 'Globe',
-  },
-  {
-    title: 'Developer Friendly',
-    description: 'Compatible API routes for common AI application workflows',
-    iconName: 'Code',
-  },
-  {
-    title: 'High Performance',
-    description: 'Support for high concurrency with automatic load balancing',
-    iconName: 'Gauge',
-  },
-  {
-    title: 'Transparent Billing',
-    description: 'Pay-as-you-go with real-time usage monitoring',
+      'Launch tiers start at $19/month and are sized for Codex subscription routing.',
     iconName: 'DollarSign',
   },
   {
-    title: 'Team Collaboration',
-    description: 'Multi-user management with flexible permission allocation',
+    title: 'Stable routing',
+    description:
+      'Priority channels, account weights and health checks keep traffic away from exhausted accounts.',
+    iconName: 'Shield',
+  },
+  {
+    title: 'Responses compatible',
+    description:
+      'Works with /v1/responses, tool calls, stream mode and non-stream aggregation.',
+    iconName: 'Workflow',
+  },
+  {
+    title: 'ZCode and CLI ready',
+    description:
+      'Drop the base URL and API key into your client and keep using Codex-style workflows.',
+    iconName: 'Code',
+  },
+  {
+    title: 'Usage visibility',
+    description: 'Track per-request cost, subscription usage and remaining quota.',
+    iconName: 'Gauge',
+  },
+  {
+    title: 'Fast relay path',
+    description: 'Keep streaming responses moving quickly through the relay.',
+    iconName: 'Zap',
+  },
+  {
+    title: 'Team-ready plans',
+    description: 'Higher tiers can be split across multiple active users.',
     iconName: 'Users',
   },
   {
-    title: 'Open Source',
-    description: 'Community driven, self-hosted, and extensible',
+    title: 'Focused support',
+    description: 'The platform stays narrow: Codex subscription relay first.',
     iconName: 'HeartHandshake',
   },
 ] as const

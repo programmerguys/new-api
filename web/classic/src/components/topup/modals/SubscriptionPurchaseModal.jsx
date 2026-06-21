@@ -80,7 +80,7 @@ const SubscriptionPurchaseModal = ({
       title={
         <div className='flex items-center'>
           <Crown className='mr-2' size={18} />
-          {t('购买订阅套餐')}
+          {t('购买 Codex 订阅')}
         </div>
       }
       visible={visible}
@@ -96,7 +96,7 @@ const SubscriptionPurchaseModal = ({
             <div className='space-y-3'>
               <div className='flex justify-between items-center'>
                 <Text strong className='text-slate-700 dark:text-slate-200'>
-                  {t('套餐名称')}：
+                  {t('Codex 套餐')}：
                 </Text>
                 <Typography.Text
                   ellipsis={{ rows: 1, showTooltip: true }}

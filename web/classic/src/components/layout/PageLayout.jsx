@@ -87,6 +87,28 @@ const PageLayout = () => {
     }
   };
 
+  const applySystemChrome = (data = {}) => {
+    const storedSystemName = getSystemName();
+    const systemName =
+      data.system_name ||
+      (!storedSystemName ||
+      storedSystemName === 'New API' ||
+      storedSystemName === 'undefined'
+        ? 'CyberPoet Codex'
+        : storedSystemName);
+    if (systemName) {
+      document.title = systemName;
+    }
+
+    const logo = data.logo || getLogo();
+    if (logo) {
+      let linkElement = document.querySelector("link[rel~='icon']");
+      if (linkElement) {
+        linkElement.href = logo;
+      }
+    }
+  };
+
   const loadStatus = async () => {
     try {
       const res = await API.get('/api/status');
@@ -94,6 +116,7 @@ const PageLayout = () => {
       if (success) {
         statusDispatch({ type: 'set', payload: data });
         setStatusData(data);
+        applySystemChrome(data);
       } else {
         showError('Unable to connect to server');
       }
@@ -104,18 +127,8 @@ const PageLayout = () => {
 
   useEffect(() => {
     loadUser();
+    applySystemChrome();
     loadStatus().catch(console.error);
-    let systemName = getSystemName();
-    if (systemName) {
-      document.title = systemName;
-    }
-    let logo = getLogo();
-    if (logo) {
-      let linkElement = document.querySelector("link[rel~='icon']");
-      if (linkElement) {
-        linkElement.href = logo;
-      }
-    }
   }, []);
 
   useEffect(() => {

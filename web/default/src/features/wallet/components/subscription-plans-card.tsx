@@ -20,6 +20,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Crown, RefreshCw, Sparkles, Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { CODEX_RELAY_COPY } from '@/lib/codex-relay-copy'
 import { formatQuota } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -78,11 +79,11 @@ function getBillingPreferenceLabel(
 ): string {
   switch (preference) {
     case 'subscription_first':
-      return t('Subscription First')
+      return t(CODEX_RELAY_COPY.wallet.planFirst)
     case 'wallet_first':
       return t('Wallet First')
     case 'subscription_only':
-      return t('Subscription Only')
+      return t(CODEX_RELAY_COPY.wallet.planOnly)
     case 'wallet_only':
       return t('Wallet Only')
     default:
@@ -258,8 +259,8 @@ export function SubscriptionPlansCard({
   return (
     <>
       <TitledCard
-        title={t('Subscription Plans')}
-        description={t('Subscribe to a plan for model access')}
+        title={t(CODEX_RELAY_COPY.wallet.plansTitle)}
+        description={t(CODEX_RELAY_COPY.wallet.plansDescription)}
         icon={<Crown className='h-4 w-4' />}
         disableHoverEffect
         contentClassName='space-y-4 sm:space-y-5'
@@ -269,7 +270,7 @@ export function SubscriptionPlansCard({
           <div className='flex flex-wrap items-center justify-between gap-2.5 sm:gap-3'>
             <div className='flex min-w-0 flex-wrap items-center gap-2'>
               <span className='text-sm font-medium'>
-                {t('My Subscriptions')}
+                {t(CODEX_RELAY_COPY.wallet.mySubscriptions)}
               </span>
               <span className='flex items-center gap-1.5 text-xs font-medium'>
                 <span
@@ -285,7 +286,7 @@ export function SubscriptionPlansCard({
                   </span>
                 ) : (
                   <span className='text-muted-foreground'>
-                    {t('No Active')}
+                    {t(CODEX_RELAY_COPY.wallet.noActive)}
                   </span>
                 )}
                 {allSubscriptions.length > activeSubscriptions.length && (
@@ -307,7 +308,9 @@ export function SubscriptionPlansCard({
                     label: (
                       <>
                         {getBillingPreferenceLabel('subscription_first', t)}
-                        {disablePref ? ` (${t('No Active')})` : ''}
+                        {disablePref
+                          ? ` (${t(CODEX_RELAY_COPY.wallet.noActive)})`
+                          : ''}
                       </>
                     ),
                   },
@@ -320,7 +323,9 @@ export function SubscriptionPlansCard({
                     label: (
                       <>
                         {getBillingPreferenceLabel('subscription_only', t)}
-                        {disablePref ? ` (${t('No Active')})` : ''}
+                        {disablePref
+                          ? ` (${t(CODEX_RELAY_COPY.wallet.noActive)})`
+                          : ''}
                       </>
                     ),
                   },
@@ -344,7 +349,9 @@ export function SubscriptionPlansCard({
                       disabled={disablePref}
                     >
                       {getBillingPreferenceLabel('subscription_first', t)}
-                      {disablePref ? ` (${t('No Active')})` : ''}
+                      {disablePref
+                        ? ` (${t(CODEX_RELAY_COPY.wallet.noActive)})`
+                        : ''}
                     </SelectItem>
                     <SelectItem value='wallet_first'>
                       {getBillingPreferenceLabel('wallet_first', t)}
@@ -354,7 +361,9 @@ export function SubscriptionPlansCard({
                       disabled={disablePref}
                     >
                       {getBillingPreferenceLabel('subscription_only', t)}
-                      {disablePref ? ` (${t('No Active')})` : ''}
+                      {disablePref
+                        ? ` (${t(CODEX_RELAY_COPY.wallet.noActive)})`
+                        : ''}
                     </SelectItem>
                     <SelectItem value='wallet_only'>
                       {getBillingPreferenceLabel('wallet_only', t)}
@@ -383,8 +392,8 @@ export function SubscriptionPlansCard({
                 {
                   pref:
                     billingPreference === 'subscription_only'
-                      ? t('Subscription Only')
-                      : t('Subscription First'),
+                      ? t(CODEX_RELAY_COPY.wallet.planOnly)
+                      : t(CODEX_RELAY_COPY.wallet.planFirst),
                 }
               )}
             </p>
@@ -419,8 +428,8 @@ export function SubscriptionPlansCard({
                         <div className='flex items-center gap-2'>
                           <span className='font-medium'>
                             {planTitle
-                              ? `${planTitle} · ${t('Subscription')} #${subscription?.id}`
-                              : `${t('Subscription')} #${subscription?.id}`}
+                              ? `${planTitle} · ${t(CODEX_RELAY_COPY.wallet.subscriptionLabel)} #${subscription?.id}`
+                              : `${t(CODEX_RELAY_COPY.wallet.subscriptionLabel)} #${subscription?.id}`}
                           </span>
                           {isActive ? (
                             <StatusBadge
@@ -469,7 +478,7 @@ export function SubscriptionPlansCard({
                         </div>
                       )}
                       <div className='text-muted-foreground mt-1'>
-                        {t('Total Quota')}:{' '}
+                        {t(CODEX_RELAY_COPY.admin.relayQuotaLabel)}:{' '}
                         {totalAmount > 0 ? (
                           <Tooltip>
                             <TooltipTrigger
@@ -505,7 +514,7 @@ export function SubscriptionPlansCard({
 
           {!hasAny && (
             <p className='text-muted-foreground mt-2 text-xs'>
-              {t('Subscribe to a plan for model access')}
+              {t(CODEX_RELAY_COPY.wallet.emptyDescription)}
             </p>
           )}
         </div>
@@ -529,8 +538,8 @@ export function SubscriptionPlansCard({
                   ? `${t('Quota Reset')}: ${formatResetPeriod(plan, t)}`
                   : null,
                 totalAmount > 0
-                  ? `${t('Total Quota')}: ${formatQuota(totalAmount)}`
-                  : `${t('Total Quota')}: ${t('Unlimited')}`,
+                  ? `${t(CODEX_RELAY_COPY.admin.relayQuotaLabel)}: ${formatQuota(totalAmount)}`
+                  : `${t(CODEX_RELAY_COPY.admin.relayQuotaLabel)}: ${t('Unlimited')}`,
                 limit > 0 ? `${t('Purchase Limit')}: ${limit}` : null,
                 plan.upgrade_group
                   ? `${t('Upgrade Group')}: ${plan.upgrade_group}`
@@ -547,7 +556,7 @@ export function SubscriptionPlansCard({
                     <div className='mb-2 flex items-start justify-between gap-3'>
                       <div className='min-w-0'>
                         <h4 className='truncate font-semibold'>
-                          {plan.title || t('Subscription Plans')}
+                          {plan.title || t(CODEX_RELAY_COPY.wallet.plansTitle)}
                         </h4>
                         {plan.subtitle && (
                           <p className='text-muted-foreground truncate text-xs'>
@@ -607,7 +616,7 @@ export function SubscriptionPlansCard({
                           setPurchaseOpen(true)
                         }}
                       >
-                        {t('Subscribe Now')}
+                        {t(CODEX_RELAY_COPY.wallet.subscribeButton)}
                       </Button>
                     )}
                   </CardContent>
@@ -617,7 +626,7 @@ export function SubscriptionPlansCard({
           </div>
         ) : (
           <p className='text-muted-foreground py-4 text-center text-sm'>
-            {t('No plans available')}
+            {t(CODEX_RELAY_COPY.wallet.noPlans)}
           </p>
         )}
       </TitledCard>
