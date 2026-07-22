@@ -2,7 +2,9 @@ package router
 
 import (
 	"embed"
+	"io"
 	"net/http"
+	"path"
 	"strings"
 
 	"github.com/QuantumNous/new-api/common"
@@ -36,6 +38,13 @@ func SetWebRouter(router *gin.Engine, assets ThemeAssets) {
 			controller.RelayNotFound(c)
 			return
 		}
+		if shouldServeStaticIndex(c.Request.Method) {
+			if page, ok := readStaticIndexPage(themeFS, c.Request.URL.Path); ok {
+				c.Header("Cache-Control", "public, max-age=300")
+				c.Data(http.StatusOK, "text/html; charset=utf-8", page)
+				return
+			}
+		}
 		c.Header("Cache-Control", "no-cache")
 		if common.GetTheme() == "classic" {
 			c.Data(http.StatusOK, "text/html; charset=utf-8", assets.ClassicIndexPage)
@@ -43,4 +52,33 @@ func SetWebRouter(router *gin.Engine, assets ThemeAssets) {
 			c.Data(http.StatusOK, "text/html; charset=utf-8", assets.DefaultIndexPage)
 		}
 	})
+}
+
+func shouldServeStaticIndex(method string) bool {
+	return method == http.MethodGet || method == http.MethodHead
+}
+
+func readStaticIndexPage(themeFS static.ServeFileSystem, requestPath string) ([]byte, bool) {
+	indexPath := nestedStaticIndexPath(requestPath)
+	if indexPath == "" {
+		return nil, false
+	}
+	file, err := themeFS.Open(indexPath)
+	if err != nil {
+		return nil, false
+	}
+	defer file.Close()
+	content, err := io.ReadAll(file)
+	if err != nil {
+		return nil, false
+	}
+	return content, true
+}
+
+func nestedStaticIndexPath(requestPath string) string {
+	cleanPath := path.Clean("/" + requestPath)
+	if cleanPath == "/" || strings.Contains(cleanPath, "..") {
+		return ""
+	}
+	return path.Join(cleanPath, "index.html")
 }

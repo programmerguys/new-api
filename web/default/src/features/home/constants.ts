@@ -27,10 +27,10 @@ export const MAIN_BASE_CLASSES = 'bg-background text-foreground w-full'
 
 // Hero section - AI Applications (Left side)
 export const AI_APPLICATIONS = [
-  'ZCode',
   'Codex CLI',
-  'Responses API',
-  'WebFetch',
+  'Claude Code',
+  'Cursor',
+  'Trae',
 ] as const
 
 // Hero section - AI Models (Right side)
@@ -49,7 +49,9 @@ export const GATEWAY_FEATURES = [
   'Low-cost Plans',
   'Stable Routing',
   'Usage Visibility',
-  'ZCode Ready',
+  'Claude Code',
+  'Cursor',
+  'Trae',
   'Codex CLI',
   'Tool Calls',
   'Stream Mode',
@@ -102,9 +104,9 @@ export const DEFAULT_FEATURES = [
     iconName: 'Workflow',
   },
   {
-    title: 'ZCode and CLI ready',
+    title: 'CLI, IDE and agent ready',
     description:
-      'Drop the base URL and API key into your client and keep using Codex-style workflows.',
+      'Drop the base URL and API key into clients that support custom OpenAI-compatible or Responses API providers.',
     iconName: 'Code',
   },
   {

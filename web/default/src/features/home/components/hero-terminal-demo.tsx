@@ -71,8 +71,8 @@ const ACCENT_CLASSES: Record<
 
 const API_DEMOS: ApiDemoConfig[] = [
   {
-    id: 'zcode',
-    label: 'ZCode',
+    id: 'codex-cli',
+    label: 'Codex CLI',
     method: 'POST',
     endpoint: 'https://ai.kaigongpai.com/v1/responses',
     headers: ['"Authorization: Bearer cp-••••"'],

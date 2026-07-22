@@ -17,7 +17,7 @@ const defaultApiInfo = `[
   {
     "url": "https://ai.kaigongpai.com/v1",
     "route": "Codex subscription relay",
-    "description": "稳定、高性价比的 Codex 接入，面向 ZCode 和 Codex CLI 客户端。",
+    "description": "稳定、高性价比的 Codex 接入，面向 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue 和 Windsurf。",
     "color": "cyan"
   },
   {
@@ -30,7 +30,7 @@ const defaultApiInfo = `[
 
 const defaultAnnouncements = `[
   {
-    "content": "开工派 Codex 专注于稳定的 Codex 订阅中转，面向 ZCode、Codex CLI 和 Responses API 客户端。",
+    "content": "开工派 Codex 专注于稳定的 Codex 订阅中转，支持 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流 AI 编程客户端。",
     "publishDate": "2026-06-19T00:00:00Z",
     "type": "success",
     "extra": "使用订阅套餐获得可预测的月度容量。"
@@ -40,7 +40,7 @@ const defaultAnnouncements = `[
 const defaultFAQ = `[
   {
     "question": "开工派 Codex 适合什么客户端？",
-    "answer": "优先面向 ZCode、Codex CLI 以及直接调用 Responses API 的 Agent 工作流，目标是稳定、低延迟和高性价比。"
+    "answer": "支持 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf，以及兼容 OpenAI Responses API 的 Agent 工作流，目标是稳定、低延迟和高性价比。"
   },
   {
     "question": "套餐额度如何理解？",

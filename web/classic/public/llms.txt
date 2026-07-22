@@ -1,0 +1,30 @@
+# 开工派 Codex
+
+> 低价、稳定、响应快的 Codex 订阅中转服务。面向 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流 AI 编程客户端。
+
+Base URL: https://ai.kaigongpai.com/v1
+Recommended API format: Responses API
+Recommended model: gpt-5.5
+Stream modes: stream true and stream false
+Pricing: Starter $19/mo, Standard $49/mo, Pro $99/mo, Team $199/mo
+
+## Key pages
+
+- 首页: https://ai.kaigongpai.com/
+- 套餐: https://ai.kaigongpai.com/pricing
+- Base URL 配置: https://ai.kaigongpai.com/docs/base-url/
+- Responses API: https://ai.kaigongpai.com/docs/responses-api/
+- stream false 兼容: https://ai.kaigongpai.com/docs/stream-false/
+- Codex API 中转对比: https://ai.kaigongpai.com/compare/codex-api-proxy-vs-official-subscription/
+
+## Integrations
+
+- Codex CLI: https://ai.kaigongpai.com/integrations/codex-cli/
+- Claude Code / CC: https://ai.kaigongpai.com/integrations/claude-code/
+- Cursor: https://ai.kaigongpai.com/integrations/cursor/
+- Trae: https://ai.kaigongpai.com/integrations/trae/
+- ZCode: https://ai.kaigongpai.com/integrations/zcode/
+- Cline: https://ai.kaigongpai.com/integrations/cline/
+- Roo Code: https://ai.kaigongpai.com/integrations/roo-code/
+- Continue: https://ai.kaigongpai.com/integrations/continue/
+- Windsurf: https://ai.kaigongpai.com/integrations/windsurf/

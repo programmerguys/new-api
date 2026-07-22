@@ -63,7 +63,7 @@ const About = () => {
     <div style={{ textAlign: 'center' }}>
       <p>
         {t(
-          '开工派 Codex 专注 Codex 订阅中转，为 ZCode、Codex CLI 和 Responses API 客户端提供低价、稳定的 relay 接入。',
+          '开工派 Codex 专注 Codex 订阅中转，为 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流 AI 编程客户端提供低价、稳定的 relay 接入。',
         )}
       </p>
       <p>{t('管理员可在设置页面补充服务说明，支持 HTML & Markdown')}</p>

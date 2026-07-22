@@ -16,10 +16,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useRef, useEffect, type ReactNode } from 'react'
+import { useRef, useEffect, type HTMLAttributes, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-interface AnimateInViewProps {
+interface AnimateInViewProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode
   className?: string
   delay?: number
@@ -32,10 +32,14 @@ interface AnimateInViewProps {
 export function AnimateInView(props: AnimateInViewProps) {
   const {
     as: Tag = 'div',
+    className,
+    children,
     delay = 0,
     threshold = 0.15,
     animation = 'fade-up',
     once = true,
+    style,
+    ...domProps
   } = props
 
   const ref = useRef<HTMLDivElement>(null)
@@ -71,14 +75,15 @@ export function AnimateInView(props: AnimateInViewProps) {
 
   return (
     <Tag
+      {...domProps}
       ref={ref as never}
-      className={cn(
-        'opacity-0 will-change-[transform,opacity]',
-        props.className
-      )}
-      style={{ animationDelay: delay ? `${delay}ms` : undefined }}
+      className={cn('opacity-0 will-change-[transform,opacity]', className)}
+      style={{
+        ...style,
+        animationDelay: delay ? `${delay}ms` : style?.animationDelay,
+      }}
     >
-      {props.children}
+      {children}
     </Tag>
   )
 }

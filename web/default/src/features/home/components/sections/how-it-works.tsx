@@ -38,13 +38,16 @@ export function HowItWorks() {
   }))
 
   return (
-    <section className='border-border/40 relative z-10 border-t px-6 py-24 md:py-32'>
+    <section
+      data-gsap-section
+      className='border-border/40 relative z-10 border-t px-6 py-24 md:py-32'
+    >
       <div className='mx-auto max-w-6xl'>
         <AnimateInView className='mb-16 text-center md:mb-20'>
-          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
+          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-normal uppercase'>
             {t('Get Started')}
           </p>
-          <h2 className='text-2xl font-bold tracking-tight md:text-3xl'>
+          <h2 className='text-2xl font-bold tracking-normal md:text-3xl'>
             {t('Three steps to route Codex')}
           </h2>
         </AnimateInView>
@@ -55,6 +58,7 @@ export function HowItWorks() {
               key={step.num}
               delay={i * 150}
               animation='fade-up'
+              data-gsap-card
               className='relative flex flex-col items-center text-center'
             >
               <div className='relative mb-6'>

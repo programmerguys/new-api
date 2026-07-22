@@ -66,13 +66,13 @@ export function Features(_props: FeaturesProps) {
   }))
 
   return (
-    <section className='relative z-10 px-6 py-24 md:py-32'>
+    <section data-gsap-section className='relative z-10 px-6 py-24 md:py-32'>
       <div className='mx-auto max-w-6xl'>
         <AnimateInView className='mb-16 max-w-lg'>
-          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
+          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-normal uppercase'>
             {t('Codex Relay')}
           </p>
-          <h2 className='text-2xl leading-tight font-bold tracking-tight md:text-3xl'>
+          <h2 className='text-2xl leading-tight font-bold tracking-normal md:text-3xl'>
             {t('Focused on Codex,')}
             <br />
             {t('priced for daily use')}
@@ -86,6 +86,7 @@ export function Features(_props: FeaturesProps) {
               key={f.id}
               delay={i * 100}
               animation='scale-in'
+              data-gsap-card
               className={`bg-background group hover:bg-muted/20 p-7 transition-colors duration-300 md:p-8 ${f.span}`}
             >
               <div className='mb-3 flex items-center gap-3'>
@@ -109,6 +110,7 @@ export function Features(_props: FeaturesProps) {
               key={f.title}
               delay={i * 100}
               animation='fade-up'
+              data-gsap-card
               className='flex flex-col items-center text-center'
             >
               <div className='text-muted-foreground border-border/50 bg-muted/30 group-hover:text-foreground mb-3 flex size-12 items-center justify-center rounded-xl border transition-colors'>
@@ -140,10 +142,7 @@ function FeatureVisual(props: {
       <div className='mt-4 flex items-center justify-center'>
         <div className='relative'>
           <div className='flex size-16 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-500/5'>
-            <Shield
-              className='size-7 text-emerald-500/70'
-              strokeWidth={1.5}
-            />
+            <Shield className='size-7 text-emerald-500/70' strokeWidth={1.5} />
           </div>
           <div className='absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-emerald-500'>
             <svg

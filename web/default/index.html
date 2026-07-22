@@ -1,24 +1,241 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>开工派 Codex Relay | New API</title>
-    <meta name="title" content="开工派 Codex Relay | New API" />
+    <title>开工派 Codex | 低价稳定的 Codex 订阅中转 | New API</title>
+    <meta name="title" content="开工派 Codex | 低价稳定的 Codex 订阅中转" />
     <meta
       name="description"
-      content="开工派 Codex provides focused Codex subscription relay access for ZCode, Codex CLI, and Responses API clients, built on New API for low-cost stable access."
+      content="开工派 Codex 是面向 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流 AI 编程客户端的高性价比 Codex 订阅中转服务，兼容 OpenAI/Responses API 接入。"
+    />
+    <meta
+      name="keywords"
+      content="Codex 中转,Codex 订阅中转,Codex API relay,Codex CLI,Claude Code,Cursor,Trae,ZCode,Cline,Roo Code,Continue,Windsurf,Responses API,stream false,低价 Codex,稳定 Codex"
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="application-name" content="开工派 Codex" />
+    <link rel="canonical" href="https://ai.kaigongpai.com/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://ai.kaigongpai.com/" />
+    <meta property="og:site_name" content="开工派 Codex" />
+    <meta
+      property="og:title"
+      content="开工派 Codex | 低价稳定的 Codex 订阅中转"
+    />
+    <meta
+      property="og:description"
+      content="一个 Base URL，一把 API Key，低价月付接入稳定 Codex 中转，兼容 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流客户端。"
+    />
+    <meta
+      property="og:image"
+      content="https://ai.kaigongpai.com/kaigongpai-og.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="开工派 Codex | 低价稳定的 Codex 订阅中转"
+    />
+    <meta
+      name="twitter:description"
+      content="高性价比 Codex 订阅中转，面向 Codex CLI、Claude Code、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流 AI 编程客户端。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://ai.kaigongpai.com/kaigongpai-og.png"
     />
 
     <meta name="theme-color" content="#fff" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://ai.kaigongpai.com/#software",
+            "name": "开工派 Codex",
+            "alternateName": "Kaigongpai Codex Relay",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://ai.kaigongpai.com/",
+            "image": "https://ai.kaigongpai.com/kaigongpai-og.png",
+            "inLanguage": "zh-CN",
+            "description": "开工派 Codex 是面向 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流 AI 编程客户端的低价稳定 Codex 订阅中转服务，支持 stream true 与 stream false。",
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "USD",
+              "lowPrice": "19",
+              "highPrice": "199",
+              "offerCount": "4",
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://ai.kaigongpai.com/#faq",
+            "inLanguage": "zh-CN",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "开工派 Codex 是什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "开工派 Codex 是专注 Codex 订阅中转的服务，把订阅能力封装成兼容 OpenAI/Responses API 的 Base URL 和 API Key，方便接入 Codex CLI、Claude Code、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等客户端。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "为什么说它高性价比？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "平台按月度套餐提供中转额度，Starter 低至 $19/月，比单独配置多个订阅账号更适合轻量和日常开发工作流。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "它是否支持 stream false？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "支持。开工派 Codex 同时面向 stream true 实时输出和 stream false 聚合输出，减少 Codex CLI、Claude Code、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等客户端的兼容性问题。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "应该如何配置客户端？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在客户端自定义 provider 中填写 Base URL：https://ai.kaigongpai.com/v1，API format 选择 Responses API，再填入平台生成的 API Key。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style id="kaigongpai-static-seo">
+      .seo-static-home {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 20px 72px;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: #111827;
+      }
+      .seo-static-home a {
+        color: #0369a1;
+        text-decoration: none;
+      }
+      .seo-static-home a:hover {
+        text-decoration: underline;
+      }
+      .seo-static-kicker {
+        display: inline-flex;
+        margin-bottom: 18px;
+        border: 1px solid #bbf7d0;
+        border-radius: 8px;
+        padding: 8px 10px;
+        background: #ecfdf5;
+        color: #047857;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .seo-static-home h1 {
+        max-width: 900px;
+        margin: 0;
+        font-size: clamp(34px, 6vw, 64px);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+      .seo-static-home p {
+        color: #4b5563;
+        line-height: 1.8;
+      }
+      .seo-static-lead {
+        max-width: 780px;
+        margin: 22px 0 28px;
+        font-size: 18px;
+      }
+      .seo-static-links,
+      .seo-static-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .seo-static-card,
+      .seo-static-links a {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.86);
+        padding: 16px;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.05);
+      }
+      .seo-static-card h2,
+      .seo-static-card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .seo-static-links a {
+        color: #111827;
+        font-weight: 800;
+      }
+      @media (max-width: 720px) {
+        .seo-static-links,
+        .seo-static-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
     <!--umami-->
     <!--Google Analytics-->
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="seo-static-home" aria-label="开工派 Codex 公开介绍">
+        <span class="seo-static-kicker">主流 AI 编程客户端可用</span>
+        <h1>开工派 Codex，低价、稳定、响应快的 Codex 中转</h1>
+        <p class="seo-static-lead">
+          开工派 Codex 是面向 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf
+          等主流 AI 编程客户端的 Codex 订阅中转服务。一个 Base URL，一把 API Key，兼容 OpenAI/Responses API，
+          同时支持 stream true 和 stream false。
+        </p>
+        <div class="seo-static-links" aria-label="客户端接入页面">
+          <a href="/integrations/codex-cli/">Codex CLI 接入</a>
+          <a href="/integrations/claude-code/">Claude Code / CC 接入</a>
+          <a href="/integrations/cursor/">Cursor 接入</a>
+          <a href="/integrations/trae/">Trae 接入</a>
+          <a href="/integrations/zcode/">ZCode 接入</a>
+          <a href="/integrations/cline/">Cline 接入</a>
+          <a href="/integrations/roo-code/">Roo Code 接入</a>
+          <a href="/integrations/windsurf/">Windsurf 接入</a>
+        </div>
+        <section class="seo-static-grid" aria-label="Codex 中转核心信息">
+          <article class="seo-static-card">
+            <h2>Base URL 怎么填？</h2>
+            <p>客户端 Base URL 填 https://ai.kaigongpai.com/v1，API format 优先选择 Responses API。</p>
+          </article>
+          <article class="seo-static-card">
+            <h2>支持 stream false 吗？</h2>
+            <p>支持。开工派 Codex 同时兼容 stream true 实时输出和 stream false 聚合输出。</p>
+          </article>
+          <article class="seo-static-card">
+            <h3>为什么高性价比？</h3>
+            <p>Starter $19/月起，适合轻量测试和日常开发；更高档位适合高频开发者和小团队。</p>
+          </article>
+          <article class="seo-static-card">
+            <h3>适合谁？</h3>
+            <p>适合需要稳定 Codex 订阅中转、OpenAI-compatible Base URL 和可控月度成本的开发者。</p>
+          </article>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

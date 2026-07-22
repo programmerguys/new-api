@@ -18,10 +18,10 @@ For commercial licensing, please contact support@quantumnous.com
 */
 export const CODEX_RELAY_COPY = {
   metadata: {
-    htmlTitle: '开工派 Codex Relay | New API',
-    metaTitle: '开工派 Codex Relay | New API',
+    htmlTitle: '开工派 Codex | 低价稳定的 Codex 订阅中转 | New API',
+    metaTitle: '开工派 Codex | 低价稳定的 Codex 订阅中转',
     description:
-      '开工派 Codex provides focused Codex subscription relay access for ZCode, Codex CLI, and Responses API clients, built on New API for low-cost stable access.',
+      '开工派 Codex 是面向 Codex CLI、Claude Code/CC、Cursor、Trae、ZCode、Cline/Roo、Continue、Windsurf 等主流 AI 编程客户端的高性价比 Codex 订阅中转服务，兼容 OpenAI/Responses API 接入。',
   },
   product: {
     name: '开工派 Codex',
@@ -37,10 +37,9 @@ export const CODEX_RELAY_COPY = {
   },
   publicPricing: {
     title: 'Codex Relay Catalog',
-    enabledCount:
-      '开工派 Codex currently offers {{count}} relay models',
+    enabledCount: '开工派 Codex currently offers {{count}} relay models',
     description:
-      'Compare Codex-compatible Responses API models, relay pricing, endpoint support, and routing groups for ZCode and Codex CLI.',
+      'Compare Codex-compatible relay models, pricing, endpoint support, and routing groups for mainstream AI coding clients.',
     searchPlaceholder: 'Search Codex model, provider, endpoint, or tag...',
     filterDescription:
       'Filter Codex relay models by provider, group, endpoint type, and tags.',
@@ -55,7 +54,7 @@ export const CODEX_RELAY_COPY = {
   wallet: {
     title: 'Codex Wallet',
     plansTitle: 'Codex Relay Plans',
-    plansDescription: 'Subscribe for stable ZCode and Codex CLI access',
+    plansDescription: 'Subscribe for stable AI coding client access',
     mySubscriptions: 'My Codex Plans',
     subscriptionLabel: 'Codex Plan',
     noActive: 'No Active Codex Plan',
@@ -83,7 +82,7 @@ export const CODEX_RELAY_COPY = {
     planTitleLabel: 'Codex Plan Title',
     planTitlePlaceholder: 'e.g. Starter Codex Relay',
     planSubtitleLabel: 'Codex Plan Subtitle',
-    planSubtitlePlaceholder: 'e.g. Low-cost monthly ZCode and Codex CLI access',
+    planSubtitlePlaceholder: 'e.g. Low-cost monthly AI coding client access',
     planPriceLabel: 'Plan Price',
     relayQuotaLabel: 'Relay Quota',
     planColumn: 'Codex Plan',
