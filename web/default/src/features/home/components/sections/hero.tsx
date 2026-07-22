@@ -62,6 +62,11 @@ const TOOL_ICONS = {
   'More clients': MoreHorizontal,
 } as const
 
+const ROUTE_HEALTH_SEGMENTS = Array.from(
+  { length: 16 },
+  (_, index) => `route-health-${index + 1}`
+)
+
 export function Hero(props: HeroProps) {
   const { t } = useTranslation()
   const { status } = useStatus()
@@ -225,14 +230,6 @@ export function Hero(props: HeroProps) {
                   </>
                 )
 
-                if (!tool.href) {
-                  return (
-                    <div key={tool.name} className={className}>
-                      {content}
-                    </div>
-                  )
-                }
-
                 const isExternal = tool.href.startsWith('http')
 
                 return (
@@ -287,9 +284,9 @@ function HeroVisual() {
             99.9%
           </div>
           <div className='mt-2 grid grid-cols-8 gap-1'>
-            {Array.from({ length: 16 }).map((_, index) => (
+            {ROUTE_HEALTH_SEGMENTS.map((segment) => (
               <span
-                key={index}
+                key={segment}
                 data-gsap-flow
                 className='h-1 rounded-full bg-emerald-300/80'
               />
